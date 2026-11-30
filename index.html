@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boyu Wu · Engineer</title>
+<meta name="description" content="Boyu Wu builds and runs products alone, from the database to the payment flow. Backend and AI agent engineer based in China (UTC+8).">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1c1b19; --muted: #6b6760; --line: #e4e0d8; --card: #ffffff;
+    --accent: #2f5d50; --accent-soft: #e6efe9; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151514; --fg: #ecebe7; --muted: #a29e96; --line: #2c2b29; --card: #1c1c1a;
+      --accent: #8cc3ae; --accent-soft: #22302b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 16px 80px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.5px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  h3 { font-size: 20px; margin: 0; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 19px; color: var(--fg); max-width: 620px; }
+  .sub { color: var(--muted); margin-bottom: 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-bottom: 14px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  .stack { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .stat { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -.3px; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  ul { padding-left: 18px; margin: 8px 0 0; }
+  li { margin-bottom: 6px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid .card { margin: 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 28px; } main { padding-top: 36px; } }
+  footer { margin-top: 64px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Boyu Wu</h1>
+  <p class="sub">Backend &amp; AI agent engineer · China (UTC+8) · works best async and in writing</p>
+  <p class="lead">I build products alone and keep them running: database, API, web and mini-program clients, payments, and the background jobs in between. This page shows what is live and what the numbers actually are.</p>
+  <div class="links">
+    <a href="https://github.com/Etherstrings">GitHub</a>
+    <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a>
+  </div>
+
+  <h2>Live product</h2>
+  <div class="card">
+    <h3>Community Jury（小鱿评蛆团）</h3>
+    <div class="meta"><a href="https://funnyow.xyz">funnyow.xyz</a> · <a href="https://owjob.online">owjob.online</a> (China) · WeChat mini-program · <a href="https://github.com/Etherstrings/owjob-desktop">desktop client</a></div>
+    <p>A jury for a competitive game community. A player opens a case with a match screenshot, friends vote through a share card, and the other half of a 20-seat jury is drawn at random so nobody can stack the vote. Twenty votes close the case and produce a result image that travels back into group chats. I designed, built and operate all of it.</p>
+    <div class="stats">
+      <div class="stat"><b>1,330</b><span>new sign-ups in 7 days</span></div>
+      <div class="stat"><b>~1,500</b><span>visitors on the peak day</span></div>
+      <div class="stat"><b>10.5K</b><span>page views on the peak day</span></div>
+      <div class="stat"><b>86%</b><span>of visitors via the WeChat mini-program</span></div>
+    </div>
+    <ul>
+      <li><b>Money and votes live in one place.</b> PostgreSQL is the only source of truth; Redis holds only caches, rate limits and short leases. Opening a case is a single transaction: lock the credit account, write the ledger entry, create the case and its 20 seats, insert an outbox event.</li>
+      <li><b>No message queue on purpose.</b> Background work runs through a PostgreSQL outbox and a worker with retries and expired-lease recovery: one less system to operate and no gap between commit and publish.</li>
+      <li><b>Real payments.</b> WeChat Pay and Alipay with versioned prices, integer-cent orders, signed webhooks, an entitlement ledger, quotas and refunds. Paying users are real, the amounts are still small.</li>
+      <li><b>AI assists, people decide.</b> Models read screenshots and summarize evidence; verdicts always come from votes, and each public result shows the vote count and appeal status.</li>
+      <li><b>Operated like production.</b> When traffic jumped from ~210 to ~1,500 daily visitors in four days, I traced the growth to group-chat share cards, found a slow upstream query behind 29% of match lookups, and shipped fixes with versioned releases and one-command rollback.</li>
+    </ul>
+    <p class="stack">Go · PostgreSQL · Redis · React · TypeScript · WeChat Mini Program · Python query service · Docker</p>
+    <p class="note">Numbers come from the production analytics and order tables, 14–21 November 2026. Visitors are deduplicated by device or account, not verified people.</p>
+  </div>
+
+  <h2>Other work</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Voice Analysis</h3>
+      <div class="meta"><a href="https://voice.funnyow.xyz">voice.funnyow.xyz</a></div>
+      <p>Benchmarked five open-source speech models on Mandarin speakers with pinned commits and weight hashes, and shipped only what passed gates written before testing. Browser recording, paid reports, admin console.</p>
+      <p class="stack">Python · FastAPI · PostgreSQL · Redis</p>
+    </div>
+    <div class="card">
+      <h3>Agent tooling</h3>
+      <div class="meta"><a href="https://github.com/Etherstrings/tonghuashun-ifind-skill">tonghuashun-ifind-skill</a> · 38★</div>
+      <p>Open-source agent skills, a payments integration kit I reuse across projects, and browser automation written directly on the Chrome DevTools Protocol.</p>
+      <p class="stack">Claude Code · MCP · CDP</p>
+    </div>
+    <div class="card">
+      <h3>JVes</h3>
+      <p>A macOS menu-bar app that watches every coding-agent session I run, shows which ones are waiting on me, and keeps at most six things in focus at a time.</p>
+      <p class="stack">Swift · macOS</p>
+    </div>
+    <div class="card">
+      <h3>Anomaly detection lab</h3>
+      <p>Reproduced the NAB time-series benchmark with classic signal-processing methods under strict causal rules. Best result 74–76% recall at under one false alarm a week, against 84% for HTM. I set an 80% bar before starting and recorded the miss.</p>
+      <p class="stack">Python · wavelets · RLS · Holt-Winters</p>
+    </div>
+  </div>
+
+  <h2>Background</h2>
+  <p>About three years as a backend engineer at large Chinese tech companies, currently building backend systems and AI agents, previously CRM backends at Kuaishou. MEng in engineering mechanics, Jinan University. Mandarin native; strong written English, conversational spoken English.</p>
+
+  <footer>Updated 30 November 2026 · Source on <a href="https://github.com/Etherstrings">GitHub</a></footer>
+</main>
+</body>
+</html>
