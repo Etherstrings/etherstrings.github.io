@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A game-community product under a 7× traffic jump, and a 3D venue page · Boyu Wu</title>
+<meta name="description" content="Operating a solo-built game-community product through a sevenfold traffic jump: the lookup bug that hid behind a slow upstream, runtime traffic control, the release pipeline, and a 3D venue seat map that makes no network requests.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="case">
+<main>
+  <nav class="crumb"><a href="../">← Boyu Wu</a> · Case study 3 of 3</nav>
+
+  <h1>A game-community product under a 7× traffic jump, and a 3D venue page that makes no network requests</h1>
+  <p class="lead">Community Jury is a live product I designed, built and operate alone. This page covers what the landing page does not: what happened when traffic jumped sevenfold in four days, the bug that hid behind a slow upstream for a week, and the seat map I built for a finals weekend.</p>
+  <p class="facts"><b>Solo, with coding agents.</b> First commit in late September 2026; versions 1.0.1 to 1.0.160 between 9 October and 3 December. <b>Stack:</b> Go, PostgreSQL, Redis, a Python query gateway, React, TypeScript, WeChat Mini Program, three.js, Docker on a single host.</p>
+
+  <div class="stats">
+    <div class="stat"><b>210 → 1,502</b><span>daily users, 14 to 18 November</span></div>
+    <div class="stat"><b>29% → 0.21%</b><span>match lookups that returned an error</span></div>
+    <div class="stat"><b>92K</b><span>API requests in the 24 hours before the finals, 0.04% server errors</span></div>
+    <div class="stat"><b>~12,800</b><span>venue seats drawn as one instanced mesh</span></div>
+  </div>
+
+  <h2>The system</h2>
+  <p>A Go API and a Go worker for background jobs share one codebase. PostgreSQL holds everything that must not be lost. Redis holds only what can be rebuilt: caches, rate limits and short leases. A Python gateway, running as two instances, fetches match data from an upstream source with strict rate limits; requests are split between the instances by a hash of the player's tag.</p>
+  <p>It all runs on one host under Docker Compose. The working branch is about 84,000 lines of Go in 336 files, 147 of them tests, with 93 schema migrations.</p>
+  <p><b>"Real time" here means polling.</b> There are no WebSockets in the product. Room state polls every two seconds. Anything slow is a background job that the page asks about again.</p>
+  <p><b>Analytics is one table.</b> A page-view beacon and a whitelist of client events write to a single PostgreSQL table with a JSON column for client, entry scene and referrer. The admin dashboard runs SQL on demand. Per-route counters and latency histograms live in memory and flush to Redis every 15 seconds. There is no stream processor and no separate analytics store, and at this size none is needed.</p>
+
+  <h2>The lookup that failed 29% of the time</h2>
+  <p>Between 14 and 18 November daily users went from about 210 to 1,502. Analytics showed where they came from: share cards in group chats brought 5,003 page views on the peak day. That day the API served 100,987 requests.</p>
+  <p>The match-history page suffered. In an eleven-hour window, 391 of 1,327 requests for a player's match list returned "still fetching", which is 29%. The upstream was plainly slow: a first-time collection took 32 seconds at the median and 213 at the 95th percentile, and the gateway's queue was full. I wrote it up as an upstream problem and decided not to raise upstream concurrency to hide it.</p>
+
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 720 262" role="img" aria-label="Match lookup path: page, Go API with an 8 second budget, in-process cache, budget gate, query gateway and upstream. Results are saved to PostgreSQL; when the 8 seconds run out the API answers from stored matches.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 10 5 0 10z"/></marker></defs>
+        <rect class="box" x="10" y="30" width="110" height="62" rx="8"/>
+        <text class="t" x="65" y="56" text-anchor="middle">Page</text>
+        <text class="s" x="65" y="74" text-anchor="middle">polls, no sockets</text>
+        <rect class="box code" x="150" y="30" width="150" height="62" rx="8"/>
+        <text class="t" x="225" y="56" text-anchor="middle">Go API</text>
+        <text class="s" x="225" y="74" text-anchor="middle">waits at most 8 s</text>
+        <rect class="box" x="330" y="30" width="130" height="62" rx="8"/>
+        <text class="t" x="395" y="56" text-anchor="middle">Memory cache</text>
+        <text class="s" x="395" y="74" text-anchor="middle">10 min, bounded</text>
+        <rect class="box" x="490" y="30" width="100" height="62" rx="8"/>
+        <text class="t" x="540" y="56" text-anchor="middle">Budget gate</text>
+        <text class="s" x="540" y="74" text-anchor="middle">runtime switch</text>
+        <rect class="box" x="620" y="30" width="90" height="62" rx="8"/>
+        <text class="t" x="665" y="56" text-anchor="middle">Gateway</text>
+        <text class="s" x="665" y="74" text-anchor="middle">2 instances</text>
+        <path class="arrow" d="M120 61H148"/>
+        <path class="arrow" d="M300 61H328"/>
+        <path class="arrow" d="M460 61H488"/>
+        <path class="arrow" d="M590 61H618"/>
+
+        <rect class="box" x="540" y="160" width="170" height="62" rx="8"/>
+        <text class="t" x="625" y="186" text-anchor="middle">Governor, then upstream</text>
+        <text class="s" x="625" y="204" text-anchor="middle">rate and concurrency limits</text>
+        <rect class="box" x="330" y="160" width="180" height="62" rx="8"/>
+        <text class="t" x="420" y="186" text-anchor="middle">Stored matches</text>
+        <text class="s" x="420" y="204" text-anchor="middle">PostgreSQL</text>
+        <rect class="box warn" x="110" y="160" width="190" height="62" rx="8"/>
+        <text class="t" x="205" y="186" text-anchor="middle">Stale-first answer</text>
+        <text class="s" x="205" y="204" text-anchor="middle">own 3 s budget, marked pending</text>
+        <path class="arrow" d="M665 92V158"/>
+        <path class="arrow" d="M540 191H512"/>
+        <path class="arrow" d="M330 191H302"/>
+        <path class="arrow" d="M225 160V94"/>
+        <text class="s" x="110" y="246">Before the fix, this read reused the 8 s budget that had just run out, so it always failed.</text>
+      </svg>
+    </div>
+    <figcaption>The match-lookup path after the fix. When the eight seconds run out, the API answers from stored matches with a pending flag, and the page asks again every five seconds.</figcaption>
+  </figure>
+
+  <p>Five days later the rate was worse: 72 of 201, or 36%. That did not fit the story, because by then 3,875 of 4,299 active accounts already had matches stored in my own database. The fallback that should have served them was reading with the request's eight-second deadline, which had already expired by the time the fallback ran. It failed every time, and the slow upstream had been taking the blame.</p>
+  <ul>
+    <li><b>The fix:</b> the fallback gets its own three-second deadline, the API answers stale-first, and an integration test reproduces the old error.</li>
+    <li><b>Found in the same pass:</b> a missing foreign-key index had caused 294,986 sequential scans of a 1.38-million-row table.</li>
+    <li><b>Also found:</b> two accounts that could never be verified had started 643 upstream jobs in 87 minutes. They now back off from one minute to one hour.</li>
+    <li><b>After:</b> 5 errors in 2,386 match-list requests over 24 hours, which is 0.21%.</li>
+  </ul>
+  <div class="callout"><b>What the fix did not do.</b> The route's 95th-percentile latency is still about eight seconds. The error went away and the wait did not. A first lookup for a new player is as slow as the upstream.</div>
+
+  <h2>Traffic control without a deploy</h2>
+  <ul>
+    <li><b>One settings row, read through a ten-second cache,</b> switches live lookups on or off and sets a budget and bot limits. Changing it needs no release.</li>
+    <li><b>One gate, at the only place a cache miss can start an upstream job.</b> A refused caller gets the cached result or a 429.</li>
+    <li><b>Redis failing is handled on purpose:</b> live lookups fail open and bot traffic fails closed.</li>
+    <li><b>The gateway's governor</b> queues upstream calls under global rate and concurrency limits, and a breaker pauses everything when the upstream starts refusing.</li>
+    <li><b>Venue routes have a higher per-address limit,</b> because a crowd in one hall shares a few public addresses.</li>
+  </ul>
+
+  <h2>Decisions I measured first</h2>
+  <ul>
+    <li><b>I withdrew a database memory increase.</b> The buffer hit ratio measured 99.72%, so memory was not the problem. The missing index was.</li>
+    <li><b>I removed the daily lookup cap.</b> A cap of 3,000 ran out at 16:48 one afternoon and every lookup after that was refused. What needs protecting is the request rate, not the daily total.</li>
+    <li><b>I bounded the cache instead of buying memory.</b> The API was killed twice at its 768 MiB limit. Each cached player cost about 208 KB, so the cache is now capped at 300 players and the Go runtime has a memory limit.</li>
+    <li><b>Wait eight seconds, then answer anyway.</b> Requests held longer than that did not reliably reach phones inside the mini-program's web view.</li>
+  </ul>
+
+  <h2>Releases and the finals weekend</h2>
+  <p>One script does a release. It refuses a dirty or unpushed tree and a server with less than 6 GB free. Locally it runs formatting, vet, tests against a real PostgreSQL, the web build, browser QA on a clean database, and a read-only replay of the latest production backup. On the server it builds, backs up the database, switches version, migrates, waits for readiness and runs a smoke test. Any failure after the switch rolls back automatically.</p>
+  <p>Migrations are forward-only, so a rollback runs old code on the new schema. I accept that and write migrations to allow it.</p>
+  <p>For the finals weekend of 4 to 6 December I added a read-only sampler that runs every 30 minutes and expires by itself afterwards. It alerts on disk at 90%, on server errors above 2% in an hour, on match-lookup errors above 10%, and on any paid order that fails to deliver. The baseline the day before: 91,974 requests in 24 hours, 0.04% server errors, a 95th percentile of 45 ms, and no alerts.</p>
+  <p class="note">Written on 3 December. The weekend's numbers are not in yet.</p>
+
+  <h2>The 3D venue page</h2>
+  <p>For the same finals I built a seat map for a gaming-community app's event section. A fan picks a section and row for each day, sees themselves and others in the hall in 2D or 3D, looks at the stage in first person from their seat, and exports a poster. The source is <a href="https://github.com/Etherstrings/dashen-seat">public</a>.</p>
+  <figure>
+    <div class="shots">
+      <img src="../assets/venue-3d.jpg" width="560" height="1212" loading="lazy" alt="3D view of the whole hall with coloured seating sections, section signs showing head counts, and a few name tags pinned to seats.">
+      <img src="../assets/venue-seat-view.jpg" width="560" height="1212" loading="lazy" alt="First-person view from a seat toward the stage screen, with red seating blocks beyond it.">
+      <img src="../assets/venue-2d.jpg" width="560" height="1212" loading="lazy" alt="2D seat map of the same hall with section labels and head counts.">
+    </div>
+    <figcaption>Demo mode with made-up attendees: the whole hall in 3D, first person from a seat, and the 2D map that devices without WebGL get.</figcaption>
+  </figure>
+  <ul>
+    <li><b>A static bundle with a host seam.</b> One HTML file, one script, one stylesheet, relative paths. The host app injects an adapter with five functions for profile, seats and chat. Without it the page runs a local demo.</li>
+    <li><b>Zero network requests, enforced by the build.</b> A scanner fails the build on any of 17 network-API patterns, or on any URL other than one XML namespace string. A headless browser then walks the whole flow from <code>file://</code>, with and without WebGL, and fails on any request that is not a file, data or blob URL.</li>
+    <li><b>That constraint chose the stack.</b> No React, because its production bundle embeds a URL. No module scripts, because browsers block them from <code>file://</code>. three.js is bundled, and fonts are the system's.</li>
+    <li><b>Geometry is code.</b> 40 stand blocks in 24 sections are generated procedurally and merged into one mesh per material. All of the roughly 12,800 seats are a single instanced mesh with per-seat colour.</li>
+    <li><b>Crowds stay readable.</b> From far away a section shows a sign with a head count. Closer, people become dots. Close in, only the nearest 12 are drawn as figures, and the tag plates rotate every six seconds.</li>
+    <li><b>Size:</b> 589 KB of JavaScript, 154 KB compressed.</li>
+  </ul>
+  <div class="callout"><b>Status, exactly.</b> I published two versions for the host app's team in a public repository. I have no confirmation of which build they deployed, and I never tested it inside their real web view. The geometry derives from a third-party venue model, credited in the repository; seats per row are my estimate, not official figures.</div>
+
+  <h2>Limits</h2>
+  <ul>
+    <li><b>One host.</b> Disk was at 87% the day before the finals, with the alert at 90%.</li>
+    <li><b>A 13-hour lookup outage in early November</b> after a reboot, caused by a service ordering cycle at startup.</li>
+    <li><b>Load tests are local only.</b></li>
+    <li><b>Logs are lost when a container is rebuilt,</b> which is why the measurement windows above are 11 hours and 87 minutes long.</li>
+    <li><b>The plan's targets are still plans:</b> more than one replica, metrics and tracing.</li>
+    <li><b>The seat page has no unit tests.</b> Its checks are the build scanner and the scripted browser run.</li>
+    <li><b>Coding agents wrote much of the code.</b> The design, the diagnosis and the operating decisions are mine.</li>
+  </ul>
+
+  <div class="next"><a href="falsification-backtest-engine.html">← A backtest engine built to reject my own rules</a><a href="../">All work →</a></div>
+  <footer>Updated 3 December 2026 · Traffic and error figures come from production analytics tables and container logs, 14 November to 3 December 2026 · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
+</main>
+</body>
+</html>

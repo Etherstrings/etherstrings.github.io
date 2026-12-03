@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A local-first backtest engine built to reject my own rules · Boyu Wu</title>
+<meta name="description" content="A local-first trade review and backtesting system in Python whose main output is a list of rejected hypotheses, with the controls that rejected them and the biases that remain.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="case">
+<main>
+  <nav class="crumb"><a href="../">← Boyu Wu</a> · Case study 2 of 3</nav>
+
+  <h1>A local-first backtest engine built to reject my own trading rules</h1>
+  <p class="lead">A personal research system. It reads my trade fills and public market data on my laptop, scores each trade against written rules, and backtests rule ideas before I am allowed to believe them. Its most useful output so far is the list of ideas it killed, starting with the first one that looked great.</p>
+  <p class="facts"><b>Solo project,</b> October to December 2026. <b>Stack:</b> Python (153 files, about 22,000 lines), pandas, launchd, Chrome DevTools Protocol. The main repository is private; two screeners that came out of it are open source.</p>
+  <div class="callout"><b>Research notes, not investment advice.</b> The returns below are backtest results on historical data with known biases, listed further down. Most of them are reasons a rule was thrown away.</div>
+
+  <div class="stats">
+    <div class="stat"><b>60,936</b><span>signal events in the factor table, 485 tickers, 2017 to 2026</span></div>
+    <div class="stat"><b>80</b><span>entry and exit combinations tested against a random-day baseline</span></div>
+    <div class="stat"><b>20</b><span>random seeds in the control that retired version 1</span></div>
+    <div class="stat"><b>+4.6% → +0.2%</b><span>the one idea taken out of sample, before and after</span></div>
+  </div>
+
+  <h2>Why local-first</h2>
+  <p>The inputs are my own fills and statements. I did not want them on anyone's server, and I did not want broker credentials in code.</p>
+  <ul>
+    <li><b>Fills without credentials.</b> The first importer read confirmation emails through a browser that was already logged in, over the DevTools Protocol on localhost. The script never types a password. A later version reads the local mail client instead.</li>
+    <li><b>Read-only broker access.</b> One broker is read through its official read-only API, with keys in the macOS Keychain.</li>
+    <li><b>Data stays on disk.</b> The repository ignores everything by default and allow-lists code and documents. Price panels are local files of about 42 MB and 52 MB.</li>
+    <li><b>The laptop is the scheduler.</b> Jobs ran under launchd, and the dashboards were served on localhost.</li>
+  </ul>
+  <p>What does leave the machine: requests to public market-data endpoints, one text-parsing step that calls a hosted LLM API, and code pushed to a private repository. One small replay tool was deployed to a static host behind a signed-link gate.</p>
+
+  <h2>Pipeline</h2>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Pipeline: sources feed a data layer, which builds an event table and a score. The score drives the daily screen and a portfolio simulator; a refutation harness re-runs the simulator with one thing changed and writes a verdict.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 10 5 0 10z"/></marker></defs>
+        <rect class="box" x="10" y="30" width="150" height="62" rx="8"/>
+        <text class="t" x="85" y="56" text-anchor="middle">Sources</text>
+        <text class="s" x="85" y="74" text-anchor="middle">fills, prices, options</text>
+        <rect class="box" x="190" y="30" width="160" height="62" rx="8"/>
+        <text class="t" x="270" y="56" text-anchor="middle">Data layer</text>
+        <text class="s" x="270" y="74" text-anchor="middle">primary, fallback, cache</text>
+        <rect class="box code" x="380" y="30" width="150" height="62" rx="8"/>
+        <text class="t" x="455" y="56" text-anchor="middle">Event table</text>
+        <text class="s" x="455" y="74" text-anchor="middle">60,936 signal events</text>
+        <rect class="box" x="560" y="30" width="150" height="62" rx="8"/>
+        <text class="t" x="635" y="56" text-anchor="middle">Score</text>
+        <text class="s" x="635" y="74" text-anchor="middle">8 features kept, 4 cut</text>
+        <path class="arrow" d="M160 61H188"/>
+        <path class="arrow" d="M350 61H378"/>
+        <path class="arrow" d="M530 61H558"/>
+
+        <rect class="box code" x="380" y="150" width="150" height="62" rx="8"/>
+        <text class="t" x="455" y="176" text-anchor="middle">Portfolio simulator</text>
+        <text class="s" x="455" y="194" text-anchor="middle">next-day fills, costs</text>
+        <rect class="box" x="560" y="150" width="150" height="62" rx="8"/>
+        <text class="t" x="635" y="176" text-anchor="middle">Daily screen</text>
+        <text class="s" x="635" y="194" text-anchor="middle">report and dashboard</text>
+        <path class="arrow" d="M430 92V148"/>
+        <path class="arrow" d="M600 92V120H480V148"/>
+        <path class="arrow" d="M660 92V148"/>
+
+        <rect class="box warn" x="10" y="150" width="340" height="62" rx="8"/>
+        <text class="t" x="180" y="176" text-anchor="middle">Refutation harness</text>
+        <text class="s" x="180" y="194" text-anchor="middle">same rules and costs, one thing changed</text>
+        <path class="arrow" d="M380 181H352"/>
+        <rect class="box" x="10" y="246" width="340" height="44" rx="8"/>
+        <text class="s" x="180" y="273" text-anchor="middle">A written verdict in the report: kept, or retired</text>
+        <path class="arrow" d="M180 212V244"/>
+      </svg>
+    </div>
+    <figcaption>The same score is used in three places: the portfolio backtest, the daily screen, and grading my own past trades. That is deliberate. A rule I cannot backtest does not get to judge me either.</figcaption>
+  </figure>
+  <p>Each input in the data layer has a primary source, a fallback and a local cache. Every refresh records how fresh each input is, and a stale input is flagged in the report instead of being used silently. After one data provider started refusing requests, I added per-domain route memory so a refresh tries the environment proxy, a direct connection and the system proxy in the order that last worked.</p>
+
+  <h2>Keeping the future out</h2>
+  <ul>
+    <li>Signals are computed at the close and executed the next day.</li>
+    <li>Buys are limit orders at the prior close and fill only if the next day's low reaches them.</li>
+    <li>The first 252 trading days are warm-up and are never evaluated.</li>
+    <li>A stock can be picked only after the date it joined the index, which removes "it will be added later" as hidden knowledge.</li>
+    <li>Costs are 0.15% per side. Idle cash earns the three-month bill rate.</li>
+  </ul>
+
+  <h2>The falsification log</h2>
+  <p>Each row is a claim I wanted to be true, the control I ran against it, and what happened. Returns are annualised unless stated. The benchmark is an index ETF held over the same period, which returned 19.4% a year.</p>
+  <div class="tablewrap">
+    <table>
+      <colgroup><col style="width:27%"><col style="width:29%"><col style="width:25%"><col style="width:19%"></colgroup>
+      <thead><tr><th>Claim</th><th>Control</th><th>Result</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Version 1: buy the strongest three-month performers in one sector</td><td>Backtest with a 14-row ablation grid</td><td class="num">26.2%, against 19.4%</td><td>Looked like a win</td></tr>
+        <tr><td>…and the ranking is what earns it</td><td>Same rules, ranking replaced by random numbers, 20 seeds</td><td class="num">Random mean 12.3%</td><td><span class="verdict ok">Ranking matters</span></td></tr>
+        <tr><td>…and the rules generalise</td><td>Same rules on the whole index and on 5 sector groups</td><td class="num">10.3%, against 11.5% equal-weight</td><td><span class="verdict no">Rejected</span></td></tr>
+        <tr><td>…and the entry and exit rules add value</td><td>Random picks under the rules, against simply holding the sector equal-weight</td><td class="num">12.3%, against 24.1%</td><td><span class="verdict no">Rules subtract. v1 retired</span></td></tr>
+        <tr><td>Which entries and exits work at all</td><td>10 entries × 8 exits, with a random-day baseline, in two halves (2017–21, 2022–26)</td><td class="num">Random +1.57% per trade; best entry +2.61%; breakout +0.08%</td><td><span class="verdict ok">Kept cells positive in both halves</span></td></tr>
+        <tr><td>A fixed 12% stop protects the downside</td><td>Same grid</td><td>About a point less on average, and a worse worst-decile</td><td><span class="verdict no">Stop removed</span></td></tr>
+        <tr><td>Market-environment factors carry an edge</td><td>60,936 events bucketed by factor, both halves</td><td>8 features held in both halves; 4 did not</td><td><span class="verdict ok">8 in, 4 out</span></td></tr>
+        <tr><td>Version 3: the resulting score can run a portfolio alone</td><td>Portfolio backtest, 8 variants</td><td class="num">Best 10.7%, with a 38% drawdown</td><td><span class="verdict no">Rejected as a standalone</span></td></tr>
+        <tr><td>Nine published classic strategies work on this data</td><td>Same data, same costs</td><td>None beat the plain trend-filtered index on risk</td><td><span class="verdict no">None adopted</span></td></tr>
+        <tr><td>Buying sharp post-earnings drops</td><td>Fitted on four months (161 events), then run on two unseen years (1,243 events)</td><td class="num">+4.6% → +0.2% over 5 days; win rate 69% → 49%</td><td><span class="verdict no">Failed out of sample</span></td></tr>
+        <tr><td>An order-flow reversal rule from a trading community</td><td>76 days of tick data; blind controls, a mirror test, a 2,000-draw bootstrap by day</td><td>Original rule lost. The mirrored rule also lost, so the effect is not symmetric.</td><td><span class="verdict no">Original rejected</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The retirement note for version 1 says its good result most likely came from picking the right sector with hindsight, plus survivorship in today's index members, plus parameters chosen on the same data. Version 3 survives only as a small sleeve beside a plain index core, and even that rests on thresholds chosen in-sample.</p>
+  <p>A simplified version of the order-flow rule is kept as a paper-trading candidate, with a note attached that its numbers are in-sample.</p>
+
+  <h2>Decisions inside the engine</h2>
+  <ul>
+    <li><b>Weights are measured, not chosen.</b> A feature's weight is its measured edge over the baseline, scaled and rounded to the nearest half point.</li>
+    <li><b>Position size is a risk budget.</b> Each slot gets 3% of net value divided by one-month volatility, capped per name and per sector.</li>
+    <li><b>Exit on a signal or on time.</b> Positions close on a momentum reversal or after 60 days. The fixed stop is gone because the grid above said so.</li>
+    <li><b>Features with no history are logged, not scored.</b> Inputs I only started collecting recently go to a daily log until there is enough data to test them.</li>
+  </ul>
+
+  <h2>Biases and gaps that remain</h2>
+  <ul>
+    <li><b>Survivorship.</b> The universe is today's index members. Delisted and removed names are missing, so absolute returns are too high. Comparisons between variants are more trustworthy than any single number.</li>
+    <li><b>No walk-forward.</b> Thresholds and weights are fitted on the full sample. The two-halves split is a stability check. It does not select parameters.</li>
+    <li><b>One true out-of-sample test,</b> and it failed.</li>
+    <li><b>Prices are split-adjusted and not dividend-adjusted,</b> for the benchmark as well.</li>
+    <li><b>A flat cost.</b> There is no model of slippage or market impact.</li>
+    <li><b>Thin tests.</b> One unit-test file and one table test with 26 cases exist. Neither covers the backtest engine.</li>
+    <li><b>Three simulators coexist.</b> The "unified" engine did not replace the two older ones.</li>
+    <li><b>One set of reported numbers has no committed script that reproduces it.</b> The nearest committed run comes out lower.</li>
+  </ul>
+
+  <h2>What became public</h2>
+  <p>Two screeners that carry no positions and no recommendations are open source.</p>
+  <ul>
+    <li><a href="https://github.com/Etherstrings/us-lowpos-fig">us-lowpos-fig</a>: a three-gate screen over US large caps with a 100-point score and no third-party dependencies. It never outputs "buy".</li>
+    <li><a href="https://github.com/Etherstrings/hk-cigarbutt-daimi">hk-cigarbutt-daimi</a>: a four-gate balance-sheet screen over Hong Kong listings.</li>
+  </ul>
+
+  <div class="next"><a href="pricing-diagnostic-agents.html">← Diagnostic agents for pricing anomalies</a><a href="game-community-platform.html">Next: a game-community product under a 7× traffic jump →</a></div>
+  <footer>Updated 3 December 2026 · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
+</main>
+</body>
+</html>

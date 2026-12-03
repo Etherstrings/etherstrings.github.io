@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic agents for pricing anomalies · Boyu Wu</title>
+<meta name="description" content="A production diagnostic agent for pricing anomalies where code decides the verdict and the model only routes and writes. Anonymised case study with the evaluation that was actually run.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="case">
+<main>
+  <nav class="crumb"><a href="../">← Boyu Wu</a> · Case study 1 of 3</nav>
+
+  <h1>Diagnostic agents for pricing anomalies: code decides, the model writes</h1>
+  <p class="lead">At work I built the single-case diagnostic tools behind a pricing-analysis chat bot. An analyst sends an order or comparison ID and gets back a report naming the stage of the pricing pipeline where the price went wrong, with the evidence. It has been in production since November 2026.</p>
+  <p class="facts"><b>My part:</b> the design, the diagnostic endpoints, three skills, the production fix-up and acceptance, and the evaluation. The agent platform, the tool gateway and the chat bot belong to colleagues. <b>Stack:</b> Java, MCP tools, prompt skills.</p>
+  <div class="callout"><b>Anonymised.</b> This is my employer's system, so the page names no company, product, system or business figure. Every number below is an engineering measurement: sample sizes, pass counts, latencies, limits.</div>
+
+  <div class="stats">
+    <div class="stat"><b>18 / 18</b><span>verdicts matched the raw data on a stratified sample of live cases</span></div>
+    <div class="stat"><b>7 / 25</b><span>sampled cases the tool could not answer yet, and said so</span></div>
+    <div class="stat"><b>10 / 10</b><span>production acceptance cases reached the right tool on the first call</span></div>
+    <div class="stat"><b>0.1–5.3 s</b><span>endpoint latency; a full answer still takes minutes</span></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>The pricing engine sets our price against a reference price through a long chain of stages: anchoring, commission, subsidy, coupons. Two outcomes cost money. We end up more expensive than the reference, or we undercut it by more than the allowed margin.</p>
+  <p>An upstream system already labels each such case with a coarse category. It cannot say which stage, rule or coupon caused it. Finding that by hand meant reading four internal pages per case; my estimate was 20 to 40 minutes each, and I never measured it.</p>
+
+  <h2>The design rule</h2>
+  <p>A skill that carries its reasoning in the prompt runs into the platform's 8,192-character prompt limit, and nobody can unit-test a prompt. So I worked to one rule: <b>anything that can be written as an if/else goes into the endpoint.</b></p>
+  <p>The endpoint decides the verdict, computes the price gap after each stage, picks the stage where the gap first appears and the main cause, and returns the evidence it used. The model does three things only: it chooses the skill, reads the JSON, and writes a report in a fixed three-section format. It may not add a verdict of its own.</p>
+
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 720 322" role="img" aria-label="Flow of one diagnosis: chat bot, router scene and skill on the model side; tool gateway, diagnostic endpoint and five data sources on the code side.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 10 5 0 10z"/></marker></defs>
+        <text class="lane" x="10" y="18">Model side</text>
+        <rect class="box" x="10" y="30" width="120" height="60" rx="8"/>
+        <text class="t" x="70" y="56" text-anchor="middle">Chat bot</text>
+        <text class="s" x="70" y="74" text-anchor="middle">question + an ID</text>
+        <rect class="box" x="160" y="30" width="150" height="60" rx="8"/>
+        <text class="t" x="235" y="56" text-anchor="middle">Router scene</text>
+        <text class="s" x="235" y="74" text-anchor="middle">picks one skill by description</text>
+        <rect class="box" x="340" y="30" width="170" height="60" rx="8"/>
+        <text class="t" x="425" y="56" text-anchor="middle">Skill</text>
+        <text class="s" x="425" y="74" text-anchor="middle">short prompt, one allowed tool</text>
+        <rect class="box" x="560" y="30" width="150" height="60" rx="8"/>
+        <text class="t" x="635" y="56" text-anchor="middle">Report</text>
+        <text class="s" x="635" y="74" text-anchor="middle">three fixed sections</text>
+        <path class="arrow" d="M130 60H158"/>
+        <path class="arrow" d="M310 60H338"/>
+        <path class="arrow" d="M510 60H558"/>
+
+        <text class="lane" x="10" y="150">Code side</text>
+        <rect class="box" x="340" y="162" width="170" height="60" rx="8"/>
+        <text class="t" x="425" y="188" text-anchor="middle">Tool gateway (MCP)</text>
+        <text class="s" x="425" y="206" text-anchor="middle">one tool, one HTTP endpoint</text>
+        <rect class="box code" x="540" y="162" width="170" height="60" rx="8"/>
+        <text class="t" x="625" y="188" text-anchor="middle">Diagnostic endpoint</text>
+        <text class="s" x="625" y="206" text-anchor="middle">verdict, stage gaps, cause</text>
+        <path class="arrow" d="M400 90V160"/>
+        <path class="arrow" d="M450 162V92"/>
+        <text class="s" x="458" y="130">JSON envelope</text>
+        <text class="s" x="392" y="130" text-anchor="end">tool call</text>
+        <path class="arrow" d="M510 192H538"/>
+
+        <path class="arrow" d="M625 222V244" style="marker-end:none"/>
+        <path class="arrow" d="M75 244H645" style="marker-end:none"/>
+        <path class="arrow" d="M75 244V260"/>
+        <path class="arrow" d="M217 244V260"/>
+        <path class="arrow" d="M360 244V260"/>
+        <path class="arrow" d="M502 244V260"/>
+        <path class="arrow" d="M645 244V260"/>
+        <rect class="box" x="10" y="262" width="130" height="50" rx="8"/>
+        <text class="s" x="75" y="284" text-anchor="middle">Comparison</text>
+        <text class="s" x="75" y="299" text-anchor="middle">record</text>
+        <rect class="box" x="152" y="262" width="130" height="50" rx="8"/>
+        <text class="s" x="217" y="284" text-anchor="middle">Quote</text>
+        <text class="s" x="217" y="299" text-anchor="middle">snapshot</text>
+        <rect class="box" x="295" y="262" width="130" height="50" rx="8"/>
+        <text class="s" x="360" y="284" text-anchor="middle">Rule config</text>
+        <text class="s" x="360" y="299" text-anchor="middle">and change log</text>
+        <rect class="box" x="437" y="262" width="130" height="50" rx="8"/>
+        <text class="s" x="502" y="284" text-anchor="middle">Coupon</text>
+        <text class="s" x="502" y="299" text-anchor="middle">config</text>
+        <rect class="box" x="580" y="262" width="130" height="50" rx="8"/>
+        <text class="s" x="645" y="284" text-anchor="middle">Read-only replay,</text>
+        <text class="s" x="645" y="299" text-anchor="middle">only when needed</text>
+      </svg>
+    </div>
+    <figcaption>One diagnosis. The shaded box is where every decision is made; it is ordinary code with unit tests. The replay re-runs pricing without writing anything, and only when the reference price the engine anchored on is higher than the one in the comparison.</figcaption>
+  </figure>
+
+  <p>I built three such pairs of skill and tool: one for each of the two anomalies, and one that explains a single order's pricing stage by stage. The rule logic is about 1,200 lines of Java for one anomaly and 1,700 for the other.</p>
+  <p>The "router" is just the scene's model choosing one skill from the skill descriptions. A design for eight specialised sub-agents with a thin router exists as a document. It is not built, and this page does not claim it.</p>
+
+  <h2>Tool contracts</h2>
+  <p>There is no governance platform behind this. There are conventions that every tool I registered follows, and they did most of the work of keeping the model honest.</p>
+  <ul>
+    <li><b>One envelope for every tool:</b> <code>verdict</code>, <code>headline</code>, <code>causes[]</code>, <code>evidence</code>, <code>dataSources[]</code>, <code>message</code>. "No record" is an explicit verdict, and a failed call is never reported as an empty result.</li>
+    <li><b>Completeness instead of confidence.</b> Each data source reports fetched, partly fetched or missing, and the report must print that table. The model is never asked how sure it is.</li>
+    <li><b>One tool per skill.</b> Each skill whitelists exactly one tool, and the scene forbids calling anything not listed.</li>
+    <li><b>Vocabulary rules.</b> Reports use the business's official terms only. Hedge words are banned, and so are raw field names and reason codes.</li>
+    <li><b>A field dictionary across systems,</b> because the same price has a different name in each system it passes through.</li>
+    <li><b>A light response mode.</b> It cut the median payload from 46 KB to 14 KB, which matters because the platform moves large tool results out of the model's context.</li>
+  </ul>
+
+  <h2>Evaluation that was actually run</h2>
+  <div class="tablewrap">
+    <table>
+      <colgroup><col style="width:28%"><col style="width:38%"><col style="width:34%"></colgroup>
+      <thead><tr><th>Check</th><th>Result</th><th>What it does not show</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline on 42 real cases of one anomaly, before and after</td><td>Correct conclusion 81% → 100%; complete report 76% → 95%</td><td>In-sample. 15 of the 42 lacked part of the raw data.</td></tr>
+        <tr><td>Routing, 10 phrasings of the same question</td><td>3 went to the wrong skill; fixed by rewriting two overlapping skill descriptions</td><td>Ten phrasings is not a routing benchmark.</td></tr>
+        <tr><td>Production acceptance on the real bot, 10 real cases</td><td>10 of 10 called the dedicated tool first, with no fallback. A leading question did not produce a false verdict.</td><td>My review the next day found 7 wording or calculation issues in report bodies. The first write-up had called the numbers consistent, and the routing result could not be re-checked from logs afterwards.</td></tr>
+        <tr><td>Regression after release, 7 cases</td><td>All passed. A made-up ID got an honest "no record".</td><td>On a re-run, one report came out as a 90-character shell.</td></tr>
+        <tr><td>Stratified sample: 25 of 500 live cases, each checked against raw prices</td><td>18 answerable. Verdict right in 18 of 18, main-cause stage right in 18 of 18. In the 3 cases where it disagreed with the upstream label, the tool was right.</td><td>7 belonged to a comparison type the tool did not support. A "share of the gap" figure exceeded 100% in all 18.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">There are 59 unit tests on the rule code. I believe the module's test runner does not execute them in CI, so I count them as local checks.</p>
+
+  <h2>What broke, and what it changed</h2>
+  <ul>
+    <li><b>A silent fallback.</b> In production the scene had never been bound to my skills, and the production tool service did not have the tools. The bot quietly used a generic tool and still wrote plausible reports. Since then, acceptance happens only on the production entry, with real cases, and checks which tool was called.</li>
+    <li><b>A prompt over the limit.</b> One skill exceeded the character limit and failed to sync for four days with no error anywhere. The deploy path had no length check, and still has none.</li>
+    <li><b>A sign error.</b> The formula in the prompt had the opposite sign to the API field, so a report could show a formula and a value that disagreed.</li>
+    <li><b>The model adding verdicts.</b> Report bodies sometimes stated conclusions the endpoint had not made. This is why the conclusion paragraph must now match the endpoint's headline.</li>
+    <li><b>An argument mix-up.</b> The model passed a summary where the report belonged and the 13,565-character report where a file path belonged. The result was the 90-character shell above.</li>
+    <li><b>Offsetting stages.</b> When one stage widens the gap and another narrows it, "share of the gap" stops meaning anything. That is the over-100% figure in the table.</li>
+  </ul>
+
+  <h2>Latency</h2>
+  <p>The endpoint answers in 0.1 to 1.4 seconds without a replay and 1.5 to 5.3 seconds with one. A full answer through the bot takes 2 to 9 minutes, and one degraded run took 18. Nearly all of that time is outside my endpoint, in the model's turns and the platform's handling of large results. I have not measured where exactly, so I am not claiming a breakdown.</p>
+
+  <h2>Not built</h2>
+  <ul>
+    <li>A golden set with a regression run in CI. The design says 30 cases per skill plus 10 a month, with accuracy targets. None of it exists yet.</li>
+    <li>A prompt-length check before deploy, and a daily smoke test of the tools.</li>
+    <li>Support for the comparison type behind the 7 unanswerable cases. The change passes 25 of 25 locally and is not released.</li>
+    <li>Anything beyond two anomalies. Problems that show up only at one stage still need a person.</li>
+  </ul>
+
+  <h2>How it was built</h2>
+  <p>Most of the implementation, and some of the acceptance runs, were done through coding agents under my direction. The design, the acceptance criteria and the decisions are mine. One habit came out of it: an agent saying "fixed" is not evidence, so I check the production behaviour before I write that something works.</p>
+
+  <div class="next"><a href="../">← All work</a><a href="falsification-backtest-engine.html">Next: a backtest engine built to reject my own rules →</a></div>
+  <footer>Updated 3 December 2026 · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
+</main>
+</body>
+</html>
