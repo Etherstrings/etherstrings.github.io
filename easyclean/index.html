@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>easyClean — Native SwiftUI Mac Cleaner · 7 Safety Gates · $9.99 One-Time</title>
+  <meta name="description" content="Native SwiftUI + CLI Mac cleaner with 7 hardcoded safety gates, transparent JSON rules, free scan & dry-run. $9.99 one-time vs CleanMyMac $40/yr." />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #121620;
+      --surface-2: #181e2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(59, 130, 246, 0.18), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 18px; color: var(--text);
+    }
+    .brand-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, opacity .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border-color: var(--border);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      background: rgba(59, 130, 246, 0.12); color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.25); margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.03em;
+      margin: 0 auto 20px; max-width: 820px; font-weight: 800;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 34px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 28px; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
+      font-size: 13px; color: var(--muted);
+    }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+    /* Terminal Showcase */
+    .terminal {
+      margin: 44px auto 0; max-width: 780px; text-align: left;
+      background: #0d1117; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .terminal-bar {
+      display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+      background: #161b22; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    }
+    .t-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .terminal pre {
+      margin: 0; padding: 18px 20px; font-family: var(--mono); font-size: 13px;
+      overflow-x: auto; line-height: 1.55; color: #e2e8f0;
+    }
+    .c-dim { color: #64748b; }
+    .c-green { color: #4ade80; }
+    .c-blue { color: #60a5fa; }
+    .c-amber { color: #fbbf24; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; margin: 0 0 12px; }
+    .section-lead { color: var(--muted); max-width: 660px; margin: 0 0 36px; font-size: 16px; }
+
+    /* Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .gate-num {
+      display: inline-grid; place-items: center; width: 26px; height: 26px;
+      border-radius: 8px; background: rgba(59, 130, 246, 0.16); color: #93c5fd;
+      font-family: var(--mono); font-size: 13px; font-weight: 700; margin-bottom: 12px;
+    }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    .highlight-col { background: rgba(59, 130, 246, 0.08); font-weight: 600; color: #fff; }
+    .badge-save {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16); color: var(--green); font-size: 12px; font-weight: 600;
+    }
+
+    /* Pricing & Buy */
+    .pricing-card {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.11), var(--surface) 45%);
+      border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 18px; padding: 30px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 6px; }
+    .price { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+    .price-sub { color: var(--muted); font-size: 15px; }
+    .check-list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 9px; font-size: 14px; }
+    .check-list li::before { content: "✓ "; color: var(--green); font-weight: 700; margin-right: 4px; }
+
+    /* Crypto box */
+    .crypto-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .addr-item {
+      background: #0d1117; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-top: 12px;
+    }
+    .addr-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+    }
+    .addr-val {
+      font-family: var(--mono); font-size: 12.5px; color: #e2e8f0;
+      word-break: break-all; display: block;
+    }
+    .copy-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 9px; font-size: 11px; cursor: pointer; font-weight: 600;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .warn-note {
+      margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fde68a; font-size: 12.5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 56px;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    code {
+      font-family: var(--mono); font-size: 0.9em;
+      background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>easyClean</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#safety">7 Safety Gates</a>
+        <a href="#compare">vs CleanMyMac</a>
+        <a href="#cli">GUI + CLI</a>
+        <a href="#buy" class="btn btn-primary btn-sm">Get Pro — $9.99</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="pill">Native SwiftUI + CLI · macOS 13+ · Under 500 KB</div>
+        <h1>Clean Your Mac Safely.<br /><span class="gradient-text">$9.99 Once. Never $40/yr.</span></h1>
+        <p class="subtitle">
+          A blazing-fast native SwiftUI Mac cleaner &amp; CLI protected by <strong>7 hardcoded safety gates</strong> and transparent JSON rules.
+          Scan and dry-run 100% free — unlock lifetime real cleaning for a single $9.99 payment.
+        </p>
+        <div class="hero-cta">
+          <a href="https://github.com/Etherstrings/easyclean-releases/releases/latest/download/easyClean-mac-overseas-0.2.0.zip" class="btn btn-primary">Download Free Mac Scanner (v0.2.0) ↓</a>
+          <a href="#buy" class="btn btn-secondary">Unlock Pro Key ($9.99 One-Time)</a>
+        </div>
+        <div class="trust-strip">
+          <span><i class="dot"></i>100% Free Scan &amp; Dry-Run</span>
+          <span><i class="dot"></i>No Background Daemons or Telemetry</span>
+          <span><i class="dot"></i>Works Offline (24h License Cache)</span>
+          <span><i class="dot"></i>Full Audit Log per File</span>
+        </div>
+
+        <div class="terminal" id="cli">
+          <div class="terminal-bar">
+            <span class="t-dot" style="background:#ef4444;"></span>
+            <span class="t-dot" style="background:#f59e0b;"></span>
+            <span class="t-dot" style="background:#22c55e;"></span>
+            <span style="margin-left:8px;">zsh — easyclean-cli (included inside easyClean.app)</span>
+          </div>
+          <pre><span class="c-dim">$</span> easyclean-cli scan
+User Caches: 253 items, 15.04 GB
+Logs &amp; Crash Reports: 14 items, 218 MB
+Temporary Files: 19 items, 1.42 GB  <span class="c-amber">(19 blocked by safety gate: Protected by SIP×19)</span>
+Browser Caches: 24 items, 3.81 GB
+Developer Caches: 38 items, 17.41 GB
+<span class="c-green">Total: 348 items, 37.90 GB, scanned in 3.2s</span>
+
+<span class="c-dim">$</span> easyclean-cli clean --dry-run --yes      <span class="c-dim"># 100% free simulation</span>
+<span class="c-blue">[Dry Run] Cleaned 348 items, freed 37.90 GB, 0 failed</span>
+
+<span class="c-dim">$</span> easyclean-cli activate &lt;YOUR-CREEM-KEY&gt;  <span class="c-dim"># Unlock real cleaning</span>
+<span class="c-green">Activated easyClean Pro. Cached at ~/.config/easyclean/license.json</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Safety Gates -->
+    <section id="safety">
+      <div class="container">
+        <h2>7 Hardcoded Safety Gates</h2>
+        <p class="section-lead">
+          Every candidate path passes all 7 gates during <strong>scan</strong> and again inside <strong>Cleaner</strong> right before deletion — so a bug or custom rule can never wipe your documents or system files.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="gate-num">01</div>
+            <h3>Strict Rule Whitelist</h3>
+            <p>Only paths declared in readable <code>mac.json</code> rules are enumerated. There is no blind full-disk sweep.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">02</div>
+            <h3>Protected Root Exact Block</h3>
+            <p>Never deletes <code>/</code>, <code>~</code>, <code>~/Library</code>, <code>~/Library/Caches</code> itself, <code>~/.ssh</code>, <code>~/.config</code>, or <code>$TMPDIR</code> root.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">03</div>
+            <h3>Forbidden System Prefixes</h3>
+            <p>Hard blocks <code>/System/</code>, <code>/usr/bin/</code>, <code>/private/var/db/</code>, <code>/Library/Apple/</code>, and <code>/Library/Keychains/</code>.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">04</div>
+            <h3>User Data Directory Shield</h3>
+            <p>Desktop, Documents, Pictures, Movies, Music, iCloud Drive, <code>.ssh</code>, and <code>.gnupg</code> are unconditionally shielded.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">05</div>
+            <h3>Minimum Path Depth</h3>
+            <p>Paths are standardized first (blocking <code>..</code> traversal) and must have depth ≥ 4 segments before removal.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">06</div>
+            <h3>No Symlink Traversal</h3>
+            <p>Inspects with <code>lstat</code> and never follows symlinks into targets. Removing a cache symlink removes only the link.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">07</div>
+            <h3>SIP &amp; Immutable Flag Guard</h3>
+            <p>Checks <code>SF_RESTRICTED</code>, <code>SF_IMMUTABLE</code>, <code>UF_IMMUTABLE</code>, and <code>com.apple.rootless</code> xattrs before touching any entry.</p>
+          </div>
+          <div class="card">
+            <div class="gate-num">++</div>
+            <h3>Trash-First &amp; Full Audit Log</h3>
+            <p>Installers, mail attachments, and opt-in heavy dev artifacts go to Trash. Every action logs to <code>~/Library/Logs/easyClean/operations.log</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="compare">
+      <div class="container">
+        <h2>Why Pay $40/Year to Delete Caches?</h2>
+        <p class="section-lead">
+          CleanMyMac charges a recurring annual subscription and runs bloated background helpers. easyClean is a crisp, native SwiftUI tool you buy once and actually understand.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="highlight-col">easyClean Pro</th>
+                <th>CleanMyMac</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pricing</td>
+                <td class="highlight-col">$9.99 One-Time <span class="badge-save">Save 75%+ Yr 1</span></td>
+                <td>~$39.95 / year subscription</td>
+              </tr>
+              <tr>
+                <td>App Footprint</td>
+                <td class="highlight-col">~416 KB native SwiftUI + CLI</td>
+                <td>~250+ MB + background menu agents</td>
+              </tr>
+              <tr>
+                <td>Transparent Cleaning Rules</td>
+                <td class="highlight-col">Plain JSON (<code>mac.json</code>) + user override</td>
+                <td>Closed proprietary black box</td>
+              </tr>
+              <tr>
+                <td>Free Scan &amp; Dry-Run Preview</td>
+                <td class="highlight-col">100% Free forever (GUI + CLI)</td>
+                <td>Limited trial</td>
+              </tr>
+              <tr>
+                <td>Developer Caches (Xcode, Homebrew, npm, pip, Docker)</td>
+                <td class="highlight-col">Built-in + CLI scriptable</td>
+                <td>Partial, GUI-only</td>
+              </tr>
+              <tr>
+                <td>7 Hardcoded Safety Gates + Audit Log</td>
+                <td class="highlight-col">Yes, verified by unit tests</td>
+                <td>Opaque</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buy / Checkout -->
+    <section id="buy">
+      <div class="container">
+        <h2>Unlock easyClean Pro</h2>
+        <p class="section-lead">
+          Try the scan and dry-run for free first. When you see gigabytes of junk ready to reclaim, grab a lifetime license key — instant delivery via Creem.io or direct USDT/OKX transfer.
+        </p>
+
+        <div class="grid-2">
+          <!-- Creem.io Card Checkout -->
+          <div class="pricing-card">
+            <div class="pill" style="margin-bottom:10px;">Recommended · Instant Creem License Key</div>
+            <h3 style="margin:0; font-size:22px;">easyClean Pro (macOS)</h3>
+            <div class="price-row">
+              <span class="price">$9.99</span>
+              <span class="price-sub">USD · one-time payment</span>
+            </div>
+            <p style="color:var(--muted); font-size:14px; margin:0;">
+              Bypasses the 30% App Store tax so you pay less and own your cleaner forever.
+            </p>
+            <ul class="check-list">
+              <li>Native SwiftUI macOS App + <code>easyclean-cli</code> binary</li>
+              <li>Unlimited real cleaning across all 12 cache &amp; dev categories</li>
+              <li>Creem license key validated online with 24h offline cache</li>
+              <li>All 7 safety gates, Trash-first opt-in rules &amp; JSON overrides</li>
+              <li>Direct indie developer support via <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></li>
+            </ul>
+            <a
+              href="https://www.creem.io/product/prod_JTJebZNZBoLwqGau3Ssbn"
+              target="_blank"
+              rel="noopener"
+              id="creem-checkout-btn"
+              class="btn btn-primary"
+              style="width:100%;"
+            >Buy via Creem.io ($9.99 One-Time) →</a>
+            <p style="font-size:12px; color:var(--muted); margin:12px 0 0; text-align:center;">
+              Card, Apple Pay &amp; global checkout powered by Creem.io · Questions? <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a>
+            </p>
+          </div>
+
+          <!-- Direct Crypto Payment (Verified Addresses Only) -->
+          <div class="crypto-box">
+            <div class="pill" style="margin-bottom:10px; background:rgba(34,197,94,0.12); color:#86efac; border-color:rgba(34,197,94,0.28);">
+              Alternative · Direct Crypto ($9.99 USDT)
+            </div>
+            <h3 style="margin:0 0 8px; font-size:20px;">Pay Directly with USDT / OKX</h3>
+            <p style="color:var(--muted); font-size:14px; margin:0 0 12px;">
+              Prefer crypto with zero card friction? Send <strong>9.99 USDT</strong> to any verified option below, then email your TXID / screenshot to <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a> for your Creem Pro key.
+            </p>
+
+            <div class="addr-item">
+              <div class="addr-label">
+                <span>OKX UID (Internal Transfer · 0 Fee)</span>
+                <button class="copy-btn" data-copy="865446268301345409">Copy</button>
+              </div>
+              <span class="addr-val">865446268301345409</span>
+            </div>
+
+            <div class="addr-item">
+              <div class="addr-label">
+                <span>USDT · TRON (TRC20)</span>
+                <button class="copy-btn" data-copy="TCXZWYc2ErA1bGT1xHQMGEfQ1mV3yRgE4g">Copy</button>
+              </div>
+              <span class="addr-val">TCXZWYc2ErA1bGT1xHQMGEfQ1mV3yRgE4g</span>
+            </div>
+
+            <div class="addr-item">
+              <div class="addr-label">
+                <span>USDT · BNB Smart Chain (BEP20)</span>
+                <button class="copy-btn" data-copy="0xbda25b6712f5137fb552474a9a9be2f32fdcd0c3">Copy</button>
+              </div>
+              <span class="addr-val">0xbda25b6712f5137fb552474a9a9be2f32fdcd0c3</span>
+            </div>
+
+            <div class="warn-note">
+              <strong>Network Notice:</strong> Send USDT <strong>only</strong> via TRON (TRC20), BNB Smart Chain (BEP20), or OKX UID internal transfer. Do not send via any other network.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container">
+        <h2>Quick FAQ</h2>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>How does license activation work?</h3>
+            <p>Paste your Creem license key in the easyClean app ("Activate Pro") or run <code>easyclean-cli activate &lt;KEY&gt;</code>. It validates once against <code>api.creem.io</code> and caches locally in <code>~/.config/easyclean/license.json</code> for 24h offline use.</p>
+          </div>
+          <div class="card">
+            <h3>First launch &amp; macOS Gatekeeper</h3>
+            <p>easyClean is shipped directly outside the Mac App Store to keep pricing at $9.99 one-time. If macOS prompts on first launch, right-click <code>easyClean.app</code> → Open, or run <code>xattr -d com.apple.quarantine /Applications/easyClean.app</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Can I customize what gets cleaned?</h3>
+            <p>Yes. Drop your own JSON rule file at <code>~/.config/easyClean/rules.json</code> to override built-in rules — every custom path still passes all 7 hardcoded safety gates.</p>
+          </div>
+          <div class="card">
+            <h3>Need help or a team invoice?</h3>
+            <p>Email <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a> directly — you will hear back from the developer who wrote every line of Swift.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 8px;"><strong>easyClean</strong> · Native SwiftUI + CLI Mac Cleaner · Built for macOS 13+</p>
+      <p style="margin:0;">Contact &amp; Support: <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

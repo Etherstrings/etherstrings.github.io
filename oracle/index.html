@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OracleDesk — AI I Ching &amp; 3-Card Tarot Readings</title>
+  <meta name="description" content="Cast an authentic 6-line I Ching hexagram or draw a 3-card Major Arcana Tarot spread. Free instant core verdict, plus $3.99 deep situational analysis, timing window, and action plan.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark serif" aria-hidden="true">☰</div>
+        <div>
+          <h1 class="serif">OracleDesk · I Ching &amp; Tarot</h1>
+          <p>Authentic 64-Hexagram Coin Oracle &amp; 22 Major Arcana Spread</p>
+        </div>
+      </div>
+      <div id="accessBadge" class="status-pill">Free Tier · Deep Report $3.99</div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Oracle Mode">
+      <button id="tabIching" class="mode-tab active" role="tab" aria-selected="true" type="button">
+        ☯ I Ching · 6-Line Coin Toss
+      </button>
+      <button id="tabTarot" class="mode-tab" role="tab" aria-selected="false" type="button">
+        ✦ Tarot · 3-Card Major Arcana
+      </button>
+    </nav>
+
+    <!-- Shared Question Panel -->
+    <section class="panel">
+      <h2 class="serif">Focus Your Question</h2>
+      <p class="panel-sub">Set a clear question and focus area before casting coins or drawing cards.</p>
+      <div class="question-box">
+        <div class="question-row">
+          <input id="questionInput" class="input" type="text" maxlength="160" placeholder="e.g., Should I accept this role or launch my own venture this quarter?">
+          <select id="topicSelect" class="select" aria-label="Topic">
+            <option value="career">Career &amp; Business</option>
+            <option value="love">Love &amp; Relationships</option>
+            <option value="decision">Major Decision</option>
+            <option value="general">General Guidance</option>
+          </select>
+        </div>
+        <div class="chips" id="promptChips">
+          <button class="chip" type="button" data-topic="career">Should I change jobs or negotiate now?</button>
+          <button class="chip" type="button" data-topic="love">Where is this relationship heading next?</button>
+          <button class="chip" type="button" data-topic="decision">Is this project worth doubling down on?</button>
+          <button class="chip" type="button" data-topic="general">What blind spot do I need to see right now?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode 1: I Ching -->
+    <section id="ichingPanel" class="panel">
+      <h2 class="serif">Cast Six Lines (Three-Coin Method)</h2>
+      <p class="panel-sub">Toss 3 coins six times from bottom (Line 1) to top (Line 6). Old Yin (6) and Old Yang (9) become changing lines forming a relating hexagram.</p>
+      <div class="controls">
+        <button id="tossOneBtn" class="btn btn-primary" type="button">Toss 3 Coins (Line 1 of 6)</button>
+        <button id="tossAllBtn" class="btn" type="button">Cast All 6 Lines Instantly</button>
+        <button id="resetIchingBtn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+
+      <div class="iching-stage">
+        <div class="coin-tray">
+          <div class="panel-sub" id="coinStatus">Ready to cast Line 1 (bottom line).</div>
+          <div class="coins" id="coinsDisplay">
+            <div class="coin">YANG</div>
+            <div class="coin">YIN</div>
+            <div class="coin">YANG</div>
+          </div>
+          <div class="panel-sub" style="margin-bottom:0;">Heads = 3 (Yang) · Tails = 2 (Yin) · Sum 6–9</div>
+        </div>
+        <div class="hex-builder" id="hexBuilder" aria-label="Hexagram Lines"></div>
+      </div>
+    </section>
+
+    <!-- Mode 2: Tarot -->
+    <section id="tarotPanel" class="panel hidden">
+      <h2 class="serif">Draw Your 3-Card Major Arcana Spread</h2>
+      <p class="panel-sub">Select 3 cards by intuition from the 22 Major Arcana deck (Situation · Obstacle · Guidance), or draw instantly. Cards may appear Upright or Reversed.</p>
+      <div class="controls">
+        <button id="tarotQuickBtn" class="btn btn-primary" type="button">Quick Draw 3 Cards</button>
+        <button id="tarotResetBtn" class="btn btn-ghost" type="button">Reshuffle Deck</button>
+        <span id="tarotPickHint" class="panel-sub" style="margin:0;">Pick 3 cards below.</span>
+      </div>
+
+      <div id="tarotDeck" class="deck-grid" aria-label="22 Major Arcana Deck"></div>
+      <div id="tarotSlots" class="tarot-slots"></div>
+    </section>
+
+    <!-- Free Reading Summary + Hard Paywall -->
+    <section id="resultSection" class="hidden">
+      <div class="panel">
+        <div class="result-hero" id="resultHero"></div>
+
+        <div class="verdict-box">
+          <div class="verdict-label">Free Tier · Core Verdict</div>
+          <p id="coreVerdict" class="verdict-text"></p>
+        </div>
+
+        <div class="share-bar">
+          <span id="resultMeta" class="panel-sub" style="margin:0;"></span>
+          <div class="controls">
+            <button id="copyShareBtn" class="btn" type="button">Copy Shareable Result Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hard Paywall Container -->
+      <div id="paywallWrap" class="paywall-wrap locked">
+        <div class="premium-grid" id="premiumGrid">
+          <article class="premium-card">
+            <h3>1. Deep Situational Analysis</h3>
+            <p id="deepAnalysisText"></p>
+          </article>
+          <article class="premium-card">
+            <h3>2. Timing Window &amp; Momentum</h3>
+            <p id="timingWindowText"></p>
+          </article>
+          <article class="premium-card">
+            <h3>3. Career / Love Action Plan</h3>
+            <p id="actionPlanText"></p>
+          </article>
+          <article class="premium-card">
+            <h3>4. Follow-Up Reading &amp; Reflection</h3>
+            <p id="followUpText"></p>
+          </article>
+        </div>
+
+        <div class="paywall-overlay" id="paywallOverlay">
+          <span class="price-badge">ONE-TIME UNLOCK · $3.99 USD</span>
+          <h3 class="serif" style="margin:0 0 6px;font-size:21px;">Unlock Your Complete Deep Reading</h3>
+          <p class="panel-sub" style="margin-bottom:14px;">
+            Reveal the full <strong>Deep Situational Analysis</strong>, <strong>Timing Window</strong>, tailored <strong>Career / Love Action Plan</strong>, and <strong>Follow-Up Reading</strong> for both I Ching &amp; Tarot — one-time payment, no recurring subscription.
+          </p>
+          <div class="controls">
+            <a id="creemCheckoutBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              Unlock Full Reading — $3.99 (Creem Checkout)
+            </a>
+          </div>
+
+          <div class="unlock-row">
+            <input id="licenseInput" class="input" type="text" placeholder="Already paid? Enter unlock code (e.g., ORACLE-XXXX-XXXX)">
+            <button id="unlockBtn" class="btn" type="button">Unlock with Code</button>
+          </div>
+
+          <details class="crypto-details">
+            <summary>Optional Fallback: Pay $3.99 via OKX Internal Transfer or USDT (TRC20 / BEP20)</summary>
+            <p style="margin:8px 0;">
+              Prefer crypto? Send <strong>3.99 USDT</strong> using one of the verified addresses below, then reply with your transaction ID to receive your instant unlock code:
+            </p>
+            <div class="addr-list" id="cryptoAddresses"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      OracleDesk · Reflective guidance powered by classical I Ching (King Wen 64 Hexagrams) &amp; 22 Major Arcana Tarot. For personal reflection and entertainment only.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

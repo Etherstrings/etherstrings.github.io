@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Etherstrings MCP Suite — Zero-Focus Browser &amp; iPhone Mirroring MCPs</title>
+  <meta name="description" content="Production deterministic MCP servers for Claude Code &amp; Cursor: Site-to-MCP (zero-focus authenticated browser bridge) and Mac-iPhone-MCP (calibrated iPhone Mirroring control)." />
+  <style>
+    :root { --bg:#070b14; --card:#101729; --border:#1f2c48; --text:#eef2ff; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:radial-gradient(circle at top,#101d38 0%,var(--bg) 55%); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:48px 20px 80px; }
+    .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.35); }
+    h1 { font-size:clamp(32px,5vw,52px); line-height:1.12; margin:16px 0 14px; letter-spacing:-0.02em; }
+    .lead { font-size:18px; color:var(--muted); max-width:740px; margin:0 0 28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; transition:transform .15s; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--accent); color:#04101d; }
+    .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-bottom:40px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-bottom:44px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .card h2,.card h3 { margin:0 0 10px; }
+    .tag { font-size:12px; color:var(--green); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+    ul { padding-left:18px; color:#cbd5e1; margin:12px 0 0; }
+    li { margin-bottom:6px; }
+    .price { font-size:36px; font-weight:800; margin:10px 0 4px; color:var(--text); }
+    .price small { font-size:14px; color:var(--muted); font-weight:500; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:44px; }
+    th,td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--border); font-size:14px; }
+    th { background:#141e35; color:#cbd5e1; }
+    .ok { color:var(--green); font-weight:600; }
+    .no { color:#f87171; }
+    .box { background:linear-gradient(135deg,#111d36,#0c1324); border:1px solid #263961; border-radius:18px; padding:28px; text-align:center; }
+    footer { margin-top:52px; color:var(--muted); font-size:13px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Production MCP Servers · Zero LLM Server Markup · 100% Local Privacy</span>
+    <h1>Stop wasting 20,000 vision tokens on screenshot loops.</h1>
+    <p class="lead">
+      Two deterministic MCP servers battle-tested in real daily workflows for <strong>Claude Code</strong> &amp; <strong>Cursor</strong>:
+      control already-logged-in web portals silently in background Chrome tabs, and drive macOS iPhone Mirroring without broken scrolls or misclicked banners.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get Pro Pack ($29 One-Time)</a>
+      <a class="btn btn-ghost" href="https://github.com/Etherstrings" target="_blank" rel="noopener">Browse Open-Source Core on GitHub</a>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="tag">MCP #1 · Authenticated Web Bridge</div>
+        <h2>Site-to-MCP</h2>
+        <p style="color:var(--muted)">Connect Claude Code directly to your local authenticated Chrome tabs over CDP with <code>background: true</code>.</p>
+        <ul>
+          <li><strong>Zero Focus Stealing:</strong> Never pops windows or touches your mouse/keyboard.</li>
+          <li><strong>~90% Lower Token Spend:</strong> Structured DOM/table JSON instead of full-page screenshots.</li>
+          <li><strong>Pro Adapters + Webhook Push:</strong> Ready-made extractors for Stripe, Shopify, Linear &amp; direct push to n8n / Make / Sheets.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">MCP #2 · macOS iPhone Mirroring</div>
+        <h2>Mac-iPhone-MCP</h2>
+        <p style="color:var(--muted)">Deterministic control primitives for Apple's <code>com.apple.ScreenContinuity</code>.</p>
+        <ul>
+          <li><strong>Calibrated Micro-Scrolls:</strong> Fixes silent background scroll failures (~90px/step bursts).</li>
+          <li><strong>Top-Banner Collision Guard:</strong> Prevents fast agents from tapping incoming notifications instead of Back.</li>
+          <li><strong>Pro Resumable Workflows:</strong> Chunked 20-item mobile batch state machines with disconnect checkpointing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Focus Stealing</th>
+          <th>Anti-Bot / Login Friction</th>
+          <th>Token Cost per Page</th>
+          <th>Monthly Pricing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Headless Playwright + Vision Loop</td>
+          <td class="ok">Low</td>
+          <td class="no">High (re-login / CAPTCHA walls)</td>
+          <td class="no">15k–30k tokens</td>
+          <td>High API burn</td>
+        </tr>
+        <tr>
+          <td>Clay / PhantomBuster Webhooks</td>
+          <td class="ok">Cloud</td>
+          <td>Cookie sync breaks</td>
+          <td>N/A</td>
+          <td class="no">$69 – $349 / mo</td>
+        </tr>
+        <tr>
+          <td><strong>Site-to-MCP + Mac-iPhone-MCP</strong></td>
+          <td class="ok">Zero (<code>background: true</code>)</td>
+          <td class="ok">Zero (reuses local session)</td>
+          <td class="ok">~1k–2k tokens</td>
+          <td class="ok">$0 Core / $29 Pro One-Time</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="pricing" style="margin-bottom:16px">Simple, Transparent Pricing (No Subscriptions Required)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="tag">Open Source</div>
+        <h3>Core MCPs</h3>
+        <div class="price">$0 <small>MIT License</small></div>
+        <ul>
+          <li>Full local CDP background tab bridge</li>
+          <li>Structured DOM/table extraction</li>
+          <li>iPhone Mirroring status, scroll calibration &amp; banner guard</li>
+        </ul>
+        <div style="margin-top:20px"><a class="btn btn-ghost" style="width:100%;text-align:center" href="https://github.com/Etherstrings/site-to-mcp" target="_blank" rel="noopener">Clone Site-to-MCP &amp; Mac-iPhone-MCP</a></div>
+      </div>
+
+      <div class="card" style="border-color:var(--accent)">
+        <div class="tag" style="color:var(--accent)">Most Popular · Instant License Key</div>
+        <h3>Pro Adapter Bundle</h3>
+        <div class="price">$29 <small>one-time (early bird)</small></div>
+        <ul>
+          <li>All maintained Pro site adapters (Stripe, Shopify, Linear, Invoice Portals)</li>
+          <li>Direct push to n8n / Make / Webhook</li>
+          <li>Resumable iPhone Mirroring batch workflow templates</li>
+          <li>Instant Creem License Key delivery</li>
+        </ul>
+        <div style="margin-top:20px"><a class="btn btn-primary" style="width:100%;text-align:center" href="https://www.creem.io/product/prod_MR0iU9SRFYgR8Xqx7zr4n" target="_blank" rel="noopener">Buy Pro Key — $29 (Creem Checkout)</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag" style="color:var(--amber)">Async B2B Engineering</div>
+        <h3>Custom MCP Integration</h3>
+        <div class="price">$1,500+ <small>fixed scope</small></div>
+        <ul>
+          <li>Custom deterministic MCP server for your internal ops / ERP / pricing portal</li>
+          <li>Strict read/write permission boundaries + automated test suite</li>
+          <li>100% async delivery with full source handoff</li>
+        </ul>
+        <div style="margin-top:20px"><a class="btn btn-ghost" style="width:100%;text-align:center" href="mailto:wetherstrings@gmail.com?subject=Custom%20MCP%20Engineering%20Inquiry">Request Async Scope</a></div>
+      </div>
+    </div>
+
+    <div class="box" id="creem-checkout-placeholder">
+      <h2 style="margin-top:0">Early Access &amp; Pro License Launch</h2>
+      <p style="color:var(--muted);max-width:640px;margin:0 auto 14px">
+        Card checkout via Creem (global tax/VAT handled automatically, instant license key) is launching now. Want immediate Pro access today via crypto? Send <strong>29 USDT</strong> and email your TX hash to receive your license key:
+      </p>
+      <p style="font-family:monospace;font-size:13px;color:#cbd5e1;margin:0 auto 18px;max-width:680px;word-break:break-all">
+        OKX UID: <code>865446268301345409</code> (zero fee)<br />
+        USDT (TRON / TRC20): <code>TCXZWYc2ErA1bGT1xHQMGEfQ1mV3yRgE4g</code><br />
+        USDT (BNB Smart Chain / BEP20): <code>0xbda25b6712f5137fb552474a9a9be2f32fdcd0c3</code>
+      </p>
+      <a class="btn btn-primary" href="mailto:wetherstrings@gmail.com?subject=Site-to-MCP%20Pro%20Early%20Access&body=Hi%2C%20I%27m%20interested%20in%20the%20Pro%20bundle.%20Target%20sites%2Fworkflows%3A%20">Request Pro Key / Early Access</a>
+    </div>
+
+    <footer>
+      Built by Etherstrings · Deterministic tools for AI agents · 100% local execution, your cookies never leave your machine.
+    </footer>
+  </div>
+</body>
+</html>
