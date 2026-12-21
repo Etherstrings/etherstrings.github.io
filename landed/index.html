@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landed — Live Price Verification &amp; Done Gate for Jira (Documentation)</title>
+  <meta name="description" content="Official documentation, quickstart guide, privacy policy, and support for Landed — Atlassian Forge app for deterministic live price verification, Done Gate, Rovo Agent, and MCP tools in Jira." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html">Landed for Jira</a>
+        <a href="index.html#quickstart">Quickstart</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Atlassian Forge · Jira Cloud · Rovo Agent · Atlassian MCP</span>
+    <h1>Landed — Live Price Verification &amp; Done Gate for Jira</h1>
+    <p class="lead">
+      Revenue and pricing teams declare what customers should see across channels and dates; Landed proves it against live customer-facing prices, blocks premature <strong>Done</strong> transitions until verified, and catches silent overnight reverts automatically.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Deterministic Done Gate</h3>
+        <p>Compares expected vs. live observed prices across every SKU/property, channel, effective date, and outer guard date — zero LLM guessing.</p>
+      </div>
+      <div class="card">
+        <h3>Hourly Drift Watch</h3>
+        <p>Detects when an overnight ERP or rate-load batch overwrites a verified price, labels the ticket <code>landed-drift</code>, and reopens it with receipts.</p>
+      </div>
+      <div class="card">
+        <h3>Rovo + 8 MCP Tools</h3>
+        <p>Built-in <strong>Rate Desk Analyst</strong> Rovo agent plus 8 permission-scoped (<code>asUser()</code>) actions exposed over Atlassian MCP.</p>
+      </div>
+    </div>
+
+    <h2 id="quickstart">2-Minute Quickstart</h2>
+    <ol>
+      <li><strong>Install from Atlassian Marketplace</strong> into your Jira Cloud or Jira Service Management site (includes a standard 30-day free trial).</li>
+      <li><strong>Try the Built-In Sandbox (Zero Setup):</strong> Open any Jira issue, open the <strong>Landed</strong> issue panel, and click <em>Load Sandbox Scenario</em> to test stuck channel caches, higher-priority contract rule overrides, date-range leaks, and overnight drift immediately.</li>
+      <li><strong>Connect Your Live Pricing API:</strong> Go to <em>Jira Apps → Landed → Settings</em> and configure your HTTPS JSON price-shopping URL template (using <code>{item}</code>, <code>{date}</code>, <code>{channel}</code>), JSON price path, and encrypted auth header (stored in Atlassian Forge encrypted secrets).</li>
+      <li><strong>Enable Strict Workflow Validation (Optional):</strong> Add the Forge <strong>Landed Done Validator</strong> to your Jira workflow&apos;s transition into <em>Done</em> to reject unverified closures outright, or rely on the zero-config auto-rollback gate.</li>
+      <li><strong>Use with Rovo or External MCP Clients:</strong> Mention <em>Rate Desk Analyst</em> in Rovo or connect Claude Code / Cursor via Atlassian MCP to run deterministic live checks under the authenticated Jira user&apos;s own permissions.</li>
+    </ol>
+
+    <h2>Verdict Codes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Verdict</th>
+          <th>Meaning</th>
+          <th>Done Gate Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LANDED</code></td><td>All target items, channels, dates, and guard dates match expected live prices.</td><td>Allowed to close as Done; enters Hourly Drift Watch.</td></tr>
+        <tr><td><code>PARTIAL</code></td><td>Some channels or dates landed while others remain stale or overridden.</td><td>Blocks/reverses Done with per-cell root-cause evidence.</td></tr>
+        <tr><td><code>NOT LANDED</code></td><td>No target price reflects the declared change on live customer endpoints.</td><td>Blocks/reverses Done with full observation ledger.</td></tr>
+        <tr><td><code>DRIFTED</code></td><td>Previously verified price was later overwritten by a batch or competing rule.</td><td>Adds <code>landed-drift</code> label, posts evidence comment, and reopens ticket.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Architecture &amp; Trust Summary</h2>
+    <ul>
+      <li><strong>100% Atlassian Forge Hosted:</strong> Runs strictly on Atlassian&apos;s managed Forge runtime (<code>nodejs24.x</code>) with isolated Forge Key-Value Store (KVS). Zero external databases or vendor servers.</li>
+      <li><strong>Zero External LLM Data Egress:</strong> All pricing comparisons and diagnoses run deterministically inside Forge without calling any third-party LLM API.</li>
+      <li><strong>Least-Privilege Scoping:</strong> All Rovo and MCP actions execute with <code>asUser()</code> so agents never bypass Jira project permissions.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 Jiulongpo Wuyu Network Technology Studio (Boyu Wu)</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

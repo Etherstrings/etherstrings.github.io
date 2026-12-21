@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank You — Etherstrings MCP Toolkit</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="index.html">Etherstrings MCP Toolkit</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Thank you for your purchase</h1>
+    <p id="msg">Confirming your Paddle order…</p>
+    <p>Keep your Paddle receipt email with your order number. If you need your package resent or have any setup question, email <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a> with your order ID.</p>
+  </main>
+  <script>
+    const txn = new URLSearchParams(location.search).get('txn');
+    const msg = document.getElementById('msg');
+    if (txn) {
+      msg.textContent = 'Order ' + txn + ' received. Email wetherstrings@gmail.com with this order ID if your instant download link does not appear automatically.';
+    } else {
+      msg.textContent = 'No order ID found in this URL. Please check your Paddle receipt email or contact wetherstrings@gmail.com.';
+    }
+  </script>
+</body>
+</html>

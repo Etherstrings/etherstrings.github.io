@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy &amp; Security Policy — Landed for Jira</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html">Landed for Jira</a>
+        <a href="index.html#quickstart">Quickstart</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Privacy &amp; Security Policy</h1>
+    <p class="lead">Effective Date: 21 December 2026 · Vendor: Jiulongpo Wuyu Network Technology Studio (Boyu Wu)</p>
+
+    <h2>1. Hosting &amp; Data Residency</h2>
+    <p>Landed runs exclusively on Atlassian&apos;s managed <strong>Forge</strong> runtime (<code>nodejs24.x</code>, UI Kit). The vendor operates <strong>no external application servers, no third-party cloud databases, and no external analytics or logging pipelines</strong>.</p>
+    <p>All rate-change specifications, captured baseline prices, collision indexes, and verification evidence ledgers are stored strictly inside your Jira site&apos;s isolated <strong>Forge Key-Value Store (KVS)</strong> governed by Atlassian Cloud&apos;s infrastructure and data residency controls.</p>
+
+    <h2>2. Credentials &amp; Secrets</h2>
+    <p>Authentication headers or API tokens configured by a Jira Site Administrator for a live price-shopping endpoint are stored exclusively using Atlassian Forge encrypted secrets (<code>storage.setSecret</code>) and are never returned to the browser UI.</p>
+
+    <h2>3. Permissions &amp; Least Privilege</h2>
+    <ul>
+      <li><strong>Jira Scopes:</strong> <code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code> — strictly limited to reading, commenting on, labeling, and transitioning Jira issues and storing verification ledgers.</li>
+      <li><strong>Rovo &amp; MCP User Scoping:</strong> All 8 action modules exposed to Rovo and Atlassian MCP execute with <code>asUser()</code> and verify issue visibility before returning data. External agents never escalate beyond the authenticated Jira user&apos;s permissions.</li>
+    </ul>
+
+    <h2>4. Outbound Network Egress &amp; AI Data Handling</h2>
+    <ul>
+      <li><strong>Bring-Your-Own-Endpoint Only:</strong> Outbound HTTPS requests are made strictly to the price-shopping API endpoint explicitly configured by a Jira Site Administrator on the Landed settings page (or the built-in sandbox during evaluation). No customer data is sent to vendor-controlled servers.</li>
+      <li><strong>Zero Third-Party LLM Transmission:</strong> Landed contains no external LLM API integration. All price checks and diagnoses are computed by deterministic code inside Forge.</li>
+    </ul>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>Uninstalling Landed from a Jira Cloud site automatically terminates scheduled triggers and subjects app storage to Atlassian Forge&apos;s standard deletion lifecycle. Site administrators may also clear sandbox or ledger records directly from the Landed settings page. For privacy inquiries, email <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 Jiulongpo Wuyu Network Technology Studio (Boyu Wu)</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
