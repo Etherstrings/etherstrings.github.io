@@ -11,7 +11,7 @@
 <div id="filters" class="filter"></div><div id="cards"></div>
 <footer><span id="foot"></span><a href="https://github.com/Etherstrings">Etherstrings ↗</a></footer></main>
 <script>
-const data=[["relay-memory", "ai", "Relay Memory", "换了助手，谁还记得你叫停过？", "Does the next assistant know you paused?"], ["rag-regression", "ai", "RAG Regression", "给新文档加分，哪些答案反而找不到了？", "What falls out when newer documents rank higher?"], ["after-edit", "ai", "After Edit", "测试通过了，测的是哪一版？", "Which revision passed the tests?"], ["grant-audit", "dev", "Grant Audit", "钱收到了，会员次数发对了吗？", "Did each buyer get the right credits?"], ["frame-gaps", "visual", "Frame Gaps", "平均帧率一样，为什么有一局更卡？", "Same FPS. Why does one run feel worse?"]];
+const data=[["relay-memory", "ai", "Relay Memory", "换了助手，谁还记得你叫停过？", "Does the next assistant know you paused?"], ["rag-regression", "ai", "RAG Regression", "给新文档加分，哪些答案反而找不到了？", "What falls out when newer documents rank higher?"], ["patch-replay", "dev", "Patch Replay", "0 为什么消失了？", "Where did the zero go?"], ["after-edit", "ai", "After Edit", "测试通过了，测的是哪一版？", "Which revision passed the tests?"], ["grant-audit", "dev", "Grant Audit", "钱收到了，会员次数发对了吗？", "Did each buyer get the right credits?"], ["frame-gaps", "visual", "Frame Gaps", "平均帧率一样，为什么有一局更卡？", "Same FPS. Why does one run feel worse?"]];
 const cats={all:['全部','All'],ai:['AI 助手','AI agents'],dev:['工程工具','Engineering'],data:['数据检验','Data quality'],visual:['视频与图形','Video & graphics']};
 const hash=new URLSearchParams(location.hash.slice(1));let en=hash.get('lang')==='en',cat='all';
 const site=n=>(location.protocol==='file:'?'./'+n+'/index.html':'https://etherstrings.github.io/'+n+'/')+(en?'#lang=en':'');
