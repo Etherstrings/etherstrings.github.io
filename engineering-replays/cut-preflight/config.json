@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Cut Preflight",
+    "title": [
+      "这条字幕比成片多了几秒？",
+      "Which subtitle runs past the final frame?"
+    ],
+    "lead": [
+      "在真实播放器里定位字幕重叠、片尾越界和重复发稿记录。可换成本地视频和自己的 SRT 字幕。",
+      "Jump to subtitle overlaps and overruns in a player, and flag repeated publication records. Load a local video and an SRT file to try your own cut."
+    ],
+    "hint": [
+      "上传记录以渠道和素材 ID 分组，同一回执不重复计数。跳转时间限制在可播放区间。不会向任何平台发稿。",
+      "Posts are grouped by channel and asset. Repeated receipt IDs count once. Seeking is clamped to playback. This demo never publishes media."
+    ],
+    "slug": "cut-preflight"
+  },
+  "labels": [
+    [
+      "问题样片",
+      "Issues"
+    ],
+    [
+      "修正后",
+      "Repaired"
+    ],
+    [
+      "重复回执",
+      "Same receipt"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze} from './analyze.mjs';
+const sample=(i=1)=>JSON.parse(fs.readFileSync(new URL('./examples/'+i+'.json',import.meta.url)));
+test('three issues',()=>assert.deepEqual(analyze(sample()).issues.map(i=>i.kind),['overlap','overrun','repost']));
+test('amounts',()=>assert.deepEqual(analyze(sample()).issues.slice(0,2).map(i=>i.ms),[600,1200]));
+test('corrected',()=>assert(!analyze(sample(2)).review));
+test('same receipt',()=>assert(!analyze(sample(3)).review));
+test('accept CRLF',()=>assert.equal(analyze({...sample(),srt:sample().srt.replaceAll('\n','\r\n')}).cues.length,4));
+test('bad timestamp',()=>assert.throws(()=>analyze({...sample(),srt:'1\n42 --> 45\nX'})));
+test('bad order',()=>assert.throws(()=>analyze({...sample(),srt:sample().srt.replace('00:00:02,500','00:00:00,000')})));

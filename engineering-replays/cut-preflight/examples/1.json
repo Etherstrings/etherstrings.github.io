@@ -1,0 +1,21 @@
+{
+  "durationMs": 10000,
+  "srt": "1\n00:00:00,000 --> 00:00:02,500\nA single observation.\n\n2\n00:00:02,500 --> 00:00:05,600\nA second point.\n\n3\n00:00:05,000 --> 00:00:07,500\nA pattern emerges.\n\n4\n00:00:07,500 --> 00:00:11,200\nOne reading stands apart.\n\n",
+  "posts": [
+    {
+      "channel": "north",
+      "asset": "signals-01",
+      "receipt": "101"
+    },
+    {
+      "channel": "south",
+      "asset": "signals-01",
+      "receipt": "102"
+    },
+    {
+      "channel": "north",
+      "asset": "signals-01",
+      "receipt": "106"
+    }
+  ]
+}

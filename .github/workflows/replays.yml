@@ -1,0 +1,31 @@
+name: Engineering replay tests
+on:
+  push:
+    paths:
+      - 'engineering-replays/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [venue-sightlines, backup-proof, cut-preflight, response-drift]
+    defaults:
+      run:
+        working-directory: engineering-replays/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test
+      - name: Replay examples and verify bundled UI
+        run: |
+          for input in examples/*.json; do node run.mjs "$input" >/dev/null; done
+          node rebuild.mjs
+          git diff --exit-code -- index.html

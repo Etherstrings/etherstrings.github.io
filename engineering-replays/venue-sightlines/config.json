@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Venue Sightlines",
+    "title": [
+      "坐到第六排，舞台看起来有多大？",
+      "How does the stage look from row six?"
+    ],
+    "lead": [
+      "点选座位，切换第一人称透视。改动排距、阶高或中央过道，比较两个虚构场馆的舞台视角。",
+      "Pick a seat and inspect its perspective. Change the row rise, spacing or central aisle to compare two fictional venues."
+    ],
+    "hint": [
+      "长度单位为米。假定直排、相同阶高，视线指向舞台中心。座椅与观众是简化模型，不能用于精确选座或建筑验收。",
+      "Dimensions are in metres. Rows are straight with uniform rise. The camera faces centre stage. Simplified geometry is for illustration only."
+    ],
+    "slug": "venue-sightlines"
+  },
+  "labels": [
+    [
+      "小剧场",
+      "Theatre"
+    ],
+    [
+      "后排侧座",
+      "Rear corner"
+    ],
+    [
+      "报告厅",
+      "Lecture hall"
+    ]
+  ]
+}

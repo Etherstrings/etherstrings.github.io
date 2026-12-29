@@ -1,0 +1,14 @@
+{
+  "rows": 9,
+  "seats": 16,
+  "aisle": 1.5,
+  "pitch": 1,
+  "seatWidth": 0.57,
+  "rise": 0.19,
+  "front": 4,
+  "stageWidth": 8,
+  "stageHeight": 1,
+  "eye": 1.2,
+  "row": 9,
+  "seat": 16
+}

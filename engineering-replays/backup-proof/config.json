@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Backup Proof",
+    "title": [
+      "文件复制完了，哪些还没读回验证？",
+      "Copied, but verified?"
+    ],
+    "lead": [
+      "区分已验证、待读回、损坏和缺失。只读比对两个目录，把未通过的文件单独列出来。",
+      "Compare two folders without modifying them. Separate verified copies from pending, mismatched and missing files."
+    ],
+    "hint": [
+      "网页只分析核验报告。命令行在本机逐个读取普通文件，比对大小和 SHA-256。不会复制或删除文件。",
+      "The page reads a verification report. The CLI compares regular files by size and SHA-256 locally. It never copies or deletes anything."
+    ],
+    "slug": "backup-proof"
+  },
+  "labels": [
+    [
+      "中断后",
+      "Interrupted"
+    ],
+    [
+      "继续核验",
+      "Resumed"
+    ],
+    [
+      "全量回读",
+      "All checked"
+    ]
+  ]
+}

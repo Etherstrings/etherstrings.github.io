@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze} from './analyze.mjs';
+const sample=(i=1)=>JSON.parse(fs.readFileSync(new URL('./examples/'+i+'.json',import.meta.url)));
+import {verify} from './analyze.mjs';
+test('zero to null and unit',()=>assert.deepEqual(analyze(sample()).alerts.map(x=>x.reason),['type','unit']));
+test('changing numbers accepted',()=>assert(!analyze(sample(2)).review));
+test('rename',()=>{let r=analyze(sample(3));assert.equal(r.alerts[0].reason,'missing');assert.equal(r.added[0].path,'/total')});
+test('permitted null',()=>{let d=sample();d.baseline[0].count=null;assert.equal(analyze(d).alerts.length,1)});
+test('optional field',()=>{let d=sample(3);delete d.baseline[0].count;assert(!analyze(d).review)});
+test('escaped field name',()=>assert.equal(analyze({baseline:[{'a/b':0}],observed:[{}]}).alerts[0].path,'/a~1b'));
+test('replay contract',()=>{let r=analyze(sample());assert.deepEqual(verify(r.contract,sample().observed).alerts,r.alerts)});
+test('unknown unit',()=>assert.throws(()=>analyze({...sample(),unitPaths:['/other']})));

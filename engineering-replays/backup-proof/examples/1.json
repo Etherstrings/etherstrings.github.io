@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "album/01.dat",
+      "bytes": 320,
+      "readback": "match"
+    },
+    {
+      "path": "album/02.dat",
+      "bytes": 640,
+      "readback": "unknown"
+    },
+    {
+      "path": "album/03.dat",
+      "bytes": 160,
+      "readback": "mismatch"
+    },
+    {
+      "path": "album/04.dat",
+      "bytes": 80,
+      "readback": "missing"
+    }
+  ]
+}

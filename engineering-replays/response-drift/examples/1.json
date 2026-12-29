@@ -1,0 +1,33 @@
+{
+  "baseline": [
+    {
+      "count": 0,
+      "latency": {
+        "value": 8,
+        "unit": "ms"
+      },
+      "version": 1
+    },
+    {
+      "count": 31,
+      "latency": {
+        "value": 22,
+        "unit": "ms"
+      },
+      "version": 2
+    }
+  ],
+  "observed": [
+    {
+      "count": null,
+      "latency": {
+        "value": 0.008,
+        "unit": "s"
+      },
+      "version": 3
+    }
+  ],
+  "unitPaths": [
+    "/latency/unit"
+  ]
+}

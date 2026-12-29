@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+A single observation.
+
+2
+00:00:02,500 --> 00:00:05,000
+A second point.
+
+3
+00:00:05,000 --> 00:00:07,500
+A pattern emerges.
+
+4
+00:00:07,500 --> 00:00:10,000
+One reading stands apart.

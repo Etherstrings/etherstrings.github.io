@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze} from './analyze.mjs';
+const sample=(i=1)=>JSON.parse(fs.readFileSync(new URL('./examples/'+i+'.json',import.meta.url)));
+test('capacity',()=>assert.equal(analyze(sample()).capacity,144));
+test('geometry',()=>assert.equal(analyze(sample()).eye[2],9));
+test('mirror seats',()=>{const d=sample();assert.equal(analyze(d).angle,analyze({...d,seat:12}).angle)});
+test('front row has larger angle',()=>assert(analyze({...sample(),row:1}).angle>analyze(sample()).angle));
+test('second layout',()=>assert.equal(analyze(sample(3)).seats.length,336));
+test('invalid seat',()=>assert.throws(()=>analyze({...sample(),seat:33})));
+test('reject odd split',()=>assert.throws(()=>analyze({...sample(),seats:13})));

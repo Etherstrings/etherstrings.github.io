@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Response Drift",
+    "title": [
+      "从 0 变成空值，接口还兼容吗？",
+      "From zero to null. Is the API still compatible?"
+    ],
+    "lead": [
+      "从一组旧响应提取字段约束，识别新增空值、单位变化与字段消失。导出约束供下一轮自动检查。",
+      "Infer field checks from baseline responses. Catch new nulls, changed units and missing fields. Export the checks for the next run."
+    ],
+    "hint": [
+      "基于样本推断，结果需要人工确认。数组按整体类型检查，单位必须通过 JSON Pointer 指定。新字段默认只作提示。",
+      "These are sample-derived rules. Arrays are checked as one type. Specify unit fields using JSON Pointer paths. Additions are informational."
+    ],
+    "slug": "response-drift"
+  },
+  "labels": [
+    [
+      "单位变化",
+      "Unit drift"
+    ],
+    [
+      "正常波动",
+      "Value change"
+    ],
+    [
+      "字段改名",
+      "Renamed"
+    ]
+  ]
+}
