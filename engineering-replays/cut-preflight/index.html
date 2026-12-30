@@ -73,9 +73,12 @@ function analyze(d){
  const issues=[],cues=d.srt.trim().replaceAll('\r','').split(/\n[ \t]*\n+/).map((b,i)=>{
   const [id,time,...rest]=b.split('\n'),pair=time?.trim().split(/\s+-->\s+/);
   if(!/^\d+$/.test(id)||pair?.length!==2||!rest.join('').trim())throw Error('Malformed cue '+(i+1));
+  // Cutting an SRT can leave gaps. Preserve the source ID, including any padding.
+  const number=Number(id);
+  const cue=Number.isSafeInteger(number)&&String(number)===id?number:id;
   const start=parseTime(pair[0]),end=parseTime(pair[1]);
-  if(end<=start)throw Error('Nonpositive duration at cue '+(i+1));
-  return {cue:i+1,start,end,text:rest.join(' ')};
+  if(end<=start)throw Error('Nonpositive duration at cue '+cue);
+  return {cue,start,end,text:rest.join(' ')};
  });
  let last=0;
  for(const c of [...cues].sort((a,b)=>a.start-b.start)){
@@ -97,9 +100,9 @@ function analyze(d){
 function view(){
  const r=result,names={overlap:t('字幕重叠','Overlap'),overrun:t('超出片尾','Past end'),repost:t('疑似重复发稿','Possible repost')};
  if(!custom&&extra){URL.revokeObjectURL(extra);extra=null}
- const buttons=r.issues.map(i=>i.kind==='repost'?note(names.repost+' · '+i.channel+' / '+i.asset+' × '+i.receipts.length):'<button class="jump" data-ms="'+i.at+'">'+names[i.kind]+' '+i.ms+' ms · '+(i.at/1000).toFixed(2)+' s ↗</button>').join('');
+ const buttons=r.issues.map(i=>i.kind==='repost'?note(names.repost+' · '+i.channel+' / '+i.asset+' × '+i.receipts.length):'<button class="jump" data-ms="'+i.at+'">'+t('字幕 #','Cue #')+E(i.cue)+' · '+names[i.kind]+' '+i.ms+' ms · '+(i.at/1000).toFixed(2)+' s ↗</button>').join('');
  $('stage').innerHTML=cards('<video id="player" aria-label="Preview" controls playsinline preload="auto" src="'+(extra||'./signals.mp4#t=1')+'"></video>'+note(t('选择时间，跳到对应字幕。','Select a timestamp to inspect the cue.'))+buttons,t('需要复核','Items to check'),String(r.issues.length),t('样片有内嵌字幕。按钮检查外部 SRT，可对照原画面。','The sample has burned-in text. Timing checks use the external SRT.'),[[t('时长','Duration'),(r.durationMs/1000).toFixed(2)+' s'],[t('字幕','Cues'),r.cues.length],[t('发稿记录','Posts'),input.posts.length]],r.review)+
- '<div class="card extra"><div class="bar"><label>'+t('替换视频','Local clip')+' <input type="file" accept="video/*" id="clip"></label><label>SRT <input type="file" accept=".srt" id="srt"></label></div><p id="warn" role="alert"></p><p class="info" id="mediaLabel"></p>'+r.cues.slice(0,100).map(c=>'<button class="jump" data-ms="'+c.start+'">'+(c.start/1000).toFixed(2)+' · '+E(c.text)+'</button>').join('')+'</div>';
+ '<div class="card extra"><div class="bar"><label>'+t('替换视频','Local clip')+' <input type="file" accept="video/*" id="clip"></label><label>SRT <input type="file" accept=".srt" id="srt"></label></div><p id="warn" role="alert"></p><p class="info" id="mediaLabel"></p>'+r.cues.slice(0,100).map(c=>'<button class="jump" data-ms="'+c.start+'">#'+E(c.cue)+' · '+(c.start/1000).toFixed(2)+' · '+E(c.text)+'</button>').join('')+'</div>';
  const v=$('player');
  $('mediaLabel').textContent=extra?t('本地片段','Local clip'):t('示例片段 · Signals','Sample · Signals');
  for(const b of document.querySelectorAll('.jump'))b.onclick=()=>{v.pause();v.currentTime=Math.min(+b.dataset.ms/1000,Math.max(0,(v.duration||r.durationMs/1000)-.04));v.scrollIntoView({block:'nearest'})};

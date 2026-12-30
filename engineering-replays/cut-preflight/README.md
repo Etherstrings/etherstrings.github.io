@@ -27,6 +27,10 @@ Select a local clip, then load a UTF-8 SRT file. Use the time buttons to inspect
 
 ## Inputs and limits
 
+The `cue` field in both `cues` and timing `issues` is the original SRT number, even after trimming or sorting. Ordinary IDs, including zero, are JSON numbers. IDs with leading zeros or values above `Number.MAX_SAFE_INTEGER` are strings so the exact digits survive export. For example, `31` stays numeric and `0031` becomes `"0031"`. Use the timestamp to distinguish repeated IDs.
+
+字幕列表和时间异常中的 `cue` 均保留 SRT 原编号，剪辑、删段和时间排序不改变编号。普通编号（含 0）导出为 JSON 数字，带前导零或超过安全整数上限的编号导出为字符串。例如 `31` 导出为数字，`0031` 导出为 `"0031"`。原编号重复时可结合时间戳定位。
+
 Posts are grouped by channel and asset. Repeated receipt IDs count once. Seeking is clamped to playback. This demo never publishes media.
 
 上传记录以渠道和素材 ID 分组，同一回执不重复计数。跳转时间限制在可播放区间。不会向任何平台发稿。

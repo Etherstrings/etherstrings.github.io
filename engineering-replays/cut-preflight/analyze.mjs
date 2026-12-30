@@ -8,9 +8,12 @@ export function analyze(d){
  const issues=[],cues=d.srt.trim().replaceAll('\r','').split(/\n[ \t]*\n+/).map((b,i)=>{
   const [id,time,...rest]=b.split('\n'),pair=time?.trim().split(/\s+-->\s+/);
   if(!/^\d+$/.test(id)||pair?.length!==2||!rest.join('').trim())throw Error('Malformed cue '+(i+1));
+  // Cutting an SRT can leave gaps. Preserve the source ID, including any padding.
+  const number=Number(id);
+  const cue=Number.isSafeInteger(number)&&String(number)===id?number:id;
   const start=parseTime(pair[0]),end=parseTime(pair[1]);
-  if(end<=start)throw Error('Nonpositive duration at cue '+(i+1));
-  return {cue:i+1,start,end,text:rest.join(' ')};
+  if(end<=start)throw Error('Nonpositive duration at cue '+cue);
+  return {cue,start,end,text:rest.join(' ')};
  });
  let last=0;
  for(const c of [...cues].sort((a,b)=>a.start-b.start)){
