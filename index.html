@@ -3,32 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boyu Wu · Engineer</title>
-<meta name="description" content="Boyu Wu builds and runs products alone, from the database to the payment flow. Backend and AI agent engineer based in China (UTC+8). Three architecture case studies with the real numbers.">
+<title>Boyu Wu · Backend, AI Agent &amp; 3D WebGL Engineer</title>
+<meta name="description" content="Boyu Wu builds production backend services, deterministic MCP &amp; AI agent workflows, local trading tooling, and sub-600KB Three.js 3D playable ads. Available for fixed-price pilots and async contract sprints.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <main>
   <h1>Boyu Wu</h1>
-  <p class="sub">Backend &amp; AI agent engineer · China (UTC+8) · works best async and in writing</p>
-  <p class="lead">I build products alone and keep them running: database, API, web and mini-program clients, payments, and the background jobs in between. This page shows what is live and what the numbers actually are.</p>
+  <p class="sub">Senior Backend &amp; AI Agent Engineer · Java, Python, Go, TypeScript, Three.js · Async &amp; written-first</p>
+  <p class="lead">I ship production systems end-to-end—databases, deterministic MCP tool servers, payment &amp; retry workers, browser automation, and sub-600KB 3D HTML5 playables. Every case below links to live artifacts and verifiable numbers.</p>
   <div class="links">
-    <a href="https://github.com/Etherstrings">GitHub</a>
+    <a href="https://github.com/Etherstrings">GitHub (@Etherstrings)</a>
     <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a>
+    <a href="playables/">3D Playable Ads (&lt;600KB Demos)</a>
+    <a href="https://github.com/Etherstrings/voice-order-mcp">Voice Order MCP</a>
   </div>
 
-  <h2>Case studies</h2>
+  <h2>Available for Scoped Pilots &amp; Async Contracts (15–20 hrs/week)</h2>
+  <div class="card">
+    <p>Low-risk fixed-price starter sprints—delivered directly into your repo with automated tests and handoff docs:</p>
+    <ul>
+      <li><b>White-Label MCP Server &amp; Eval Pilot ($1,000 flat · 5 days):</b> One Dockerized MCP server (5–8 tools over SQL/CRM/internal APIs), strict auth &amp; schema validation, and deterministic pass/fail regression tests.</li>
+      <li><b>HTML5 3D Playable Ad Pilot ($600–$800 flat · 5–7 days):</b> Custom single-file &lt;2MB Three.js playable unit or reskin, 60FPS mobile-ready, MRAID 2.0 / AppLovin / Unity / Mintegral compatible (<a href="playables/">try two live 551KB demos</a>).</li>
+      <li><b>Custom Trading Alert Parser &amp; Local Draft Tooling ($600–$1,200 flat):</b> Non-advisory local desktop utilities parsing Discord alerts into review-before-send thinkorswim/IBKR drafts (<code>transmit=False</code>) and K-line recaps (<a href="https://github.com/Etherstrings/voice-order-mcp">open-source sample</a>).</li>
+      <li><b>Backend / SDK / AI Agent Backlog Sprint ($35–$45/hr or $1,000–$1,500/wk):</b> Clearing gnarly API integrations, auth/security fixes, idempotency bugs, and regression harnesses.</li>
+    </ul>
+    <p class="note">Email <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a> with one backlog issue or workflow and I will reply with a concrete scope.</p>
+  </div>
+
+  <h2>Interactive Demos &amp; Open-Source Proof</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>3D HTML5 Playable Ads (&lt;600KB)</h3>
+      <div class="meta"><a href="playables/">Live Portfolio</a> · <a href="playables/bastion-siege-3d.html">Bastion Siege 3D (551KB)</a> · <a href="playables/legion-gate-rush.html">Legion Gate Rush (554KB)</a></div>
+      <p>Two zero-dependency, single-file Three.js 3D playable ads built from scratch with procedural geometry, Canvas PBR textures, Web Audio synth, and MRAID 2.0 / AppLovin / Mintegral CTA hooks (~141KB gzipped, zero external requests).</p>
+      <p class="stack">TypeScript · Three.js · Vite IIFE · Web Audio · MRAID 2.0</p>
+    </div>
+    <div class="card">
+      <h3>Voice Order MCP (Local Broker Stager)</h3>
+      <div class="meta"><a href="https://github.com/Etherstrings/voice-order-mcp">github.com/Etherstrings/voice-order-mcp</a> · MIT</div>
+      <p>Local MCP tools that validate multi-leg options spreads with Pydantic guardrails and stage review-before-send drafts into thinkorswim and IBKR TWS (<code>transmit=False</code>). Pure local utility: no signals, no advice, no custody.</p>
+      <p class="stack">Python · MCP · Pydantic · IBKR TWS API · macOS Swift AX</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 14px;">
+    <h3>Recent Upstream Open-Source Contributions (Verified Red → Green)</h3>
+    <ul>
+      <li><b>Arcade MCP Server:</b> <a href="https://github.com/ArcadeAI/arcade-mcp/pull/1112">PR #1112</a> (Issue <a href="https://github.com/ArcadeAI/arcade-mcp/issues/1111">#1111</a>) — OAuth 2.1 <code>JWKSTokenValidator</code> RFC 9068/6750 security hardening (36 failing security cases → 40/40 passing, 100% patch coverage, 1,688 server tests green).</li>
+      <li><b>Zep / Graphiti:</b> <a href="https://github.com/getzep/graphiti/pull/2457">PR #2457</a> (Fixes #2445) — Chronological splicing for out-of-order saga backfills across serial, bulk, and concurrent ingestion across 4 graph drivers (17 new tests + 1,590 unit tests green).</li>
+      <li><b>Daily / Pipecat:</b> <a href="https://github.com/pipecat-ai/pipecat/pull/7812">PR #7812</a> — Full RFC 6901 local JSON Pointer &amp; Draft-07 <code>#/definitions</code> inlining in <code>MCPClient</code> (66 MCP tests + 172 related tests green, 100% patch coverage).</li>
+      <li><b>Merged Production PRs:</b> <a href="https://github.com/StaysUp/agentbus-cockpit/pull/121">StaysUp/agentbus-cockpit #121</a> (telemetry zero vs. unmeasured distinction), <a href="https://github.com/Obyflow/obyflow/pull/253">Obyflow #253</a> &amp; <a href="https://github.com/Obyflow/obyflow/pull/313">#313</a> (Python telemetry latency &amp; Qdrant batch counting).</li>
+    </ul>
+  </div>
+
+  <h2>Architecture Case Studies</h2>
   <div class="cases">
     <a class="case-link" href="cases/pricing-diagnostic-agents.html">
       <span class="n">01 · AI AGENTS IN PRODUCTION</span>
       <h3>Diagnostic agents for pricing anomalies: code decides, the model writes</h3>
-      <p>The tools behind a pricing-analysis chat bot at work. The verdict is computed in tested code and the model only routes and writes. Includes the evaluation that was actually run and what it caught. Anonymised.</p>
+      <p>The tools behind a pricing-analysis chat bot at work. The verdict is computed in tested code and the model only routes and writes. Includes the evaluation that was actually run (18/18 verdicts matched, 7/25 honest refusals) and what it caught. Anonymised.</p>
       <p class="stack">Java · MCP tools · prompt skills · evaluation on live cases</p>
     </a>
     <a class="case-link" href="cases/falsification-backtest-engine.html">
       <span class="n">02 · DATA AND RESEARCH ENGINEERING</span>
       <h3>A local-first backtest engine built to reject my own trading rules</h3>
-      <p>A Python research system that keeps my data on my laptop and runs every rule idea against a control. Most ideas were retired, including the first one that looked great.</p>
+      <p>A Python research system that keeps data local and runs every rule idea against a control. Most ideas were retired, including the first one that looked great.</p>
       <p class="stack">Python · pandas · launchd · Chrome DevTools Protocol</p>
     </a>
     <a class="case-link" href="cases/game-community-platform.html">
@@ -39,58 +79,56 @@
     </a>
   </div>
 
-  <h2>Live product</h2>
+  <h2>Live Product</h2>
   <div class="card">
-    <h3>Community Jury（小鱿评蛆团）</h3>
-    <div class="meta"><a href="https://funnyow.xyz">funnyow.xyz</a> · <a href="https://owjob.online">owjob.online</a> (China) · WeChat mini-program · <a href="https://github.com/Etherstrings/owjob-desktop">desktop client</a></div>
+    <h3>Community Jury</h3>
+    <div class="meta"><a href="https://funnyow.xyz">funnyow.xyz</a> · <a href="https://owjob.online">owjob.online</a> · Mini-program · <a href="https://github.com/Etherstrings/owjob-desktop">desktop client</a></div>
     <p>A jury for a competitive game community. A player opens a case with a match screenshot, friends vote through a share card, and the other half of a 20-seat jury is drawn at random so nobody can stack the vote. Twenty votes close the case and produce a result image that travels back into group chats. I designed, built and operate all of it.</p>
     <div class="stats">
       <div class="stat"><b>1,330</b><span>new sign-ups in 7 days</span></div>
       <div class="stat"><b>1,502</b><span>daily users on the peak day</span></div>
       <div class="stat"><b>10.5K</b><span>page views on the peak day</span></div>
-      <div class="stat"><b>86%</b><span>of visitors via the WeChat mini-program</span></div>
+      <div class="stat"><b>0.21%</b><span>error rate after timeout &amp; retry fix</span></div>
     </div>
     <ul>
       <li><b>Money and votes live in one place.</b> PostgreSQL is the only source of truth; Redis holds only caches, rate limits and short leases. Opening a case is a single transaction: lock the credit account, write the ledger entry, create the case and its 20 seats, insert an outbox event.</li>
       <li><b>No message queue on purpose.</b> Background work runs through a PostgreSQL outbox and a worker with retries and expired-lease recovery: one less system to operate and no gap between commit and publish.</li>
-      <li><b>Real payments.</b> WeChat Pay runs in production with versioned prices, integer-cent orders, signed webhooks, an entitlement ledger, quotas and refunds. An Alipay integration is built and has not taken live payments. Paying users are real, the amounts are still small.</li>
-      <li><b>AI assists, people decide.</b> Models read screenshots and summarize evidence; verdicts always come from votes, and each public result shows the vote count and appeal status.</li>
-      <li><b>Operated like production.</b> When daily users jumped from about 210 to 1,502 in four days, I traced the growth to group-chat share cards. Match lookups were failing 29% of the time; the cause turned out to be a fallback reading with an expired deadline as much as the slow upstream. The <a href="cases/game-community-platform.html">case study</a> has the details.</li>
+      <li><b>Real payments.</b> Production payments with versioned prices, integer-cent orders, signed webhooks, an entitlement ledger, quotas and refunds.</li>
+      <li><b>Operated like production.</b> When daily users jumped from about 210 to 1,502 in four days, match lookups were failing 29% of the time; the cause turned out to be a fallback reading with an expired deadline as much as the slow upstream. The <a href="cases/game-community-platform.html">case study</a> has the details.</li>
     </ul>
-    <p class="stack">Go · PostgreSQL · Redis · React · TypeScript · WeChat Mini Program · Python query service · Docker</p>
-    <p class="note">Numbers come from the production analytics tables, 14–21 November 2026. Daily users are deduplicated by account or hashed IP address, not verified people. The mini-program share is from a 48-hour sample.</p>
+    <p class="stack">Go · PostgreSQL · Redis · React · TypeScript · Python query service · Docker</p>
   </div>
 
-  <h2>Other work</h2>
+  <h2>Other Work</h2>
   <div class="grid">
     <div class="card">
       <h3>Voice Analysis</h3>
       <div class="meta"><a href="https://voice.funnyow.xyz">voice.funnyow.xyz</a></div>
-      <p>Benchmarked five open-source speech models on Mandarin speakers with pinned commits and weight hashes, and shipped only what passed gates written before testing. Browser recording, paid reports, admin console.</p>
+      <p>Benchmarked five open-source speech models with pinned commits and weight hashes, and shipped only what passed gates written before testing. Browser recording, paid reports, admin console.</p>
       <p class="stack">Python · FastAPI · PostgreSQL · Redis</p>
     </div>
     <div class="card">
-      <h3>Agent tooling</h3>
+      <h3>Agent Tooling &amp; Browser CDP</h3>
       <div class="meta"><a href="https://github.com/Etherstrings/tonghuashun-ifind-skill">tonghuashun-ifind-skill</a> · 38★</div>
-      <p>Open-source agent skills, a payments integration kit I reuse across projects, and browser automation written directly on the Chrome DevTools Protocol.</p>
-      <p class="stack">Claude Code · MCP · CDP</p>
+      <p>Open-source agent skills, reusable payments &amp; webhook verification kits, and background browser automation built directly on Chrome DevTools Protocol.</p>
+      <p class="stack">MCP · CDP · Playwright · Python · TypeScript</p>
     </div>
     <div class="card">
       <h3>JVes</h3>
-      <p>A macOS menu-bar app that watches every coding-agent session I run, shows which ones are waiting on me, and keeps at most five things in focus at a time.</p>
+      <p>A native macOS menu-bar app that watches every coding-agent session I run, surfaces which ones are waiting on human input, and tracks cross-project execution state.</p>
       <p class="stack">Swift · macOS</p>
     </div>
     <div class="card">
-      <h3>Anomaly detection lab</h3>
+      <h3>Anomaly Detection Lab</h3>
       <p>Reproduced the NAB time-series benchmark with classic signal-processing methods under strict causal rules. Best result 74–76% recall at under one false alarm a week, against 84% for HTM. I set an 80% bar before starting and recorded the miss.</p>
       <p class="stack">Python · wavelets · RLS · Holt-Winters</p>
     </div>
   </div>
 
   <h2>Background</h2>
-  <p>About three years as a backend engineer at large Chinese tech companies, currently building backend systems and AI agents, previously CRM backends at Kuaishou. MEng in engineering mechanics, Jinan University. Mandarin native; strong written English, conversational spoken English.</p>
+  <p>Senior Backend &amp; AI Agent Engineer at Qunar (Trip.com Group) working on international hotel pricing backends, online diagnostics, and MCP agent tooling; previously Backend Engineer on sales CRM workflows at Kuaishou. MEng in Civil and Hydraulic Engineering, Jinan University.</p>
 
-  <footer>Updated 3 December 2026 · Source on <a href="https://github.com/Etherstrings">GitHub</a></footer>
+  <footer>Updated 31 December 2026 · Source on <a href="https://github.com/Etherstrings">GitHub</a> · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
 </main>
 </body>
 </html>
