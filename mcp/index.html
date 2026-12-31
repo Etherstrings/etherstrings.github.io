@@ -29,8 +29,8 @@
       and automate macOS iPhone Mirroring with calibrated scroll steps and banner collision guards.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#pricing">Get Pro Adapter Pack ($29 One-Time)</a>
-      <a class="btn btn-ghost" href="https://github.com/Etherstrings" target="_blank" rel="noopener">Browse MIT Open-Source Core</a>
+      <a class="btn btn-primary" href="#pricing">View Pro Adapter Pack ($29 One-Time)</a>
+      <a class="btn btn-ghost" href="#core">Explore the free tools</a>
     </div>
 
     <div class="grid-2">
@@ -95,7 +95,7 @@
     <div class="grid-3">
       <div class="card">
         <div class="tag">Open Source</div>
-        <h3>Core MCP Servers</h3>
+        <h3 id="core">Core MCP Servers</h3>
         <div class="price">$0 <small>MIT License</small></div>
         <ul>
           <li>Local CDP background tab bridge</li>
@@ -103,12 +103,12 @@
           <li>iPhone Mirroring scroll calibration &amp; banner guard</li>
         </ul>
         <div style="margin-top:20px">
-          <a class="btn btn-ghost" style="width:100%;text-align:center" href="https://github.com/Etherstrings" target="_blank" rel="noopener">Clone Open-Source Core</a>
+          <a href="https://github.com/Etherstrings/site-to-mcp">Site-to-MCP</a> &middot; <a href="https://github.com/Etherstrings/mac-iphone-mcp">Mac-iPhone-MCP</a>
         </div>
       </div>
 
       <div class="card" style="border-color:var(--accent)">
-        <div class="tag" style="color:var(--accent)">One-Time Purchase · Instant Download</div>
+        <div class="tag" style="color:var(--accent)">One-Time Purchase</div>
         <h3>Pro Adapter Bundle</h3>
         <div class="price">$29 <small>one-time</small></div>
         <ul>
@@ -118,9 +118,10 @@
           <li>14-day hassle-free refund policy</li>
         </ul>
         <div style="margin-top:20px">
-          <button class="btn btn-primary" id="buy-mcp" style="width:100%;text-align:center">Buy Pro Bundle — $29</button>
-          <p id="buynote" class="note" style="display:none">
-            Online checkout is opening shortly via Paddle.com. Email <a href="mailto:wetherstrings@gmail.com?subject=MCP%20Pro%20Bundle%20Notify">wetherstrings@gmail.com</a> to be notified as soon as checkout activates.
+          <button hidden class="btn btn-primary" id="buy-mcp" style="width:100%;text-align:center;display:none">Buy Pro Bundle — $29</button>
+          <p id="buynote" class="note">
+            <a class="btn btn-primary" style="width:100%;text-align:center" href="mailto:wetherstrings@gmail.com?subject=MCP%20Pro%20Bundle%20%2429%20inquiry&amp;body=Which%20adapter%20I%20need%3A%20%0AWhat%20I%20want%20to%20export%3A%20">Ask about the $29 bundle</a>
+            Online checkout is currently unavailable. Tell me which adapter you need and what you want to export. Please leave out account details.
           </p>
         </div>
       </div>
@@ -143,7 +144,7 @@
     <div class="card">
       <h3 style="margin-top:0">Delivery &amp; Support</h3>
       <p style="color:var(--muted);margin:0">
-        Orders are processed by our Merchant of Record, <strong>Paddle.com</strong>, which handles global tax/VAT and receipts.
+        When online checkout is available, orders are processed by our Merchant of Record, <strong>Paddle.com</strong>, which handles global tax/VAT and receipts.
         Immediately after checkout you receive your download package and license documentation.
         Support: <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a> (reply within 2 business days).
       </p>
@@ -167,13 +168,13 @@
     (async () => {
       const btn = document.getElementById('buy-mcp');
       const note = document.getElementById('buynote');
+      if (location.hostname === 'etherstrings.github.io') return;
       let cfg = null;
       try {
         const res = await fetch('/api/config');
         if (res.ok) cfg = await res.json();
       } catch (e) {}
       if (!cfg || !cfg.token || !cfg.priceId || typeof Paddle === 'undefined') {
-        btn.addEventListener('click', () => { note.style.display = 'block'; });
         return;
       }
       if (cfg.env === 'sandbox') Paddle.Environment.set('sandbox');
@@ -186,11 +187,20 @@
           if (ev.type === 'checkout.error' || ev.name === 'checkout.error') {
             try { Paddle.Checkout.close(); } catch (e) {}
             note.style.display = 'block';
+            btn.style.display = 'none';
           }
         }
       });
+      btn.hidden = false;
+      btn.style.display = '';
+      note.style.display = 'none';
       btn.addEventListener('click', () => {
-        Paddle.Checkout.open({ items: [{ priceId: cfg.priceId, quantity: 1 }] });
+        try {
+          Paddle.Checkout.open({ items: [{ priceId: cfg.priceId, quantity: 1 }] });
+        } catch {
+          btn.style.display = 'none';
+          note.style.display = 'block';
+        }
       });
     })();
   </script>
