@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Playable Ads Portfolio — Single-HTML WebGL Demos | Boyu Wu</title>
+  <meta name="description" content="Production-ready single-HTML 3D playable ads built with Three.js & WebAudio. Under 600KB raw (<150KB gzip), zero external requests, MRAID 2.0 / AppLovin / Unity / IronSource / Mintegral ready." />
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #111827;
+      --surface-hi: #182235;
+      --border: rgba(148, 163, 184, 0.2);
+      --border-gold: rgba(250, 204, 21, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+      --emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 10%, rgba(245, 158, 11, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero {
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.12;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 26px 0 36px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Demo Cards */
+    .demos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 38px;
+    }
+
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(170deg, rgba(24, 34, 53, 0.94), rgba(14, 20, 34, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .demo-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .genre-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #fef08a;
+    }
+
+    .size-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-card h2 {
+      margin: 4px 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    .demo-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bullets li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(254, 240, 138, 0.8);
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 14.5px;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3);
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .btn-outline:hover { background: rgba(30, 41, 59, 0.95); }
+
+    /* Embedded 9:16 Phone Preview Modal */
+    .phone-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 7, 16, 0.86);
+      backdrop-filter: blur(8px);
+    }
+
+    .phone-modal.open { display: flex; }
+
+    .phone-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-bar {
+      width: 390px;
+      max-width: 92vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .phone-bar button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-hi);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .phone-frame {
+      width: min(390px, 92vw);
+      height: min(780px, 84vh);
+      border-radius: 28px;
+      border: 6px solid #1e293b;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      background: #070b18;
+    }
+
+    .phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Technical Specs & Contact */
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .spec-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 34px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #7dd3fc;
+      font-size: 12.5px;
+    }
+
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .spec-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: #fef08a;
+    }
+
+    .spec-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .contact-box p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 580px;
+    }
+
+    .contact-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-cta a {
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .mail-btn {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .gh-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .demos { grid-template-columns: 1fr; }
+      .compliance-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Boyu Wu · 3D Playable Ads Engineering</span>
+      </div>
+      <nav class="top-links">
+        <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a>
+        <a href="https://github.com/Etherstrings" target="_blank" rel="noopener">GitHub</a>
+        <a href="../">Engineering Portfolio</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Single-HTML WebGL · MRAID 2.0 / AppLovin / Unity / IronSource / Mintegral</div>
+      <h1>Ultra-Light 3D Playable Ads.<br />Instant Tap-to-Play Under 600 KB.</h1>
+      <p>
+        Self-contained Three.js + TypeScript playable ad builds designed for high-converting mobile UA campaigns.
+        Every demo boots directly into active 3D gameplay in under 0.5 seconds with zero external assets, procedural WebAudio,
+        responsive 9:16 portrait &amp; desktop layout, and production ad-network CTA hooks.
+      </p>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi">
+        <b>551–554 KB</b>
+        <span>Raw single-HTML size (under 2 MB cap)</span>
+      </div>
+      <div class="kpi">
+        <b>141–142 KB</b>
+        <span>Gzipped over-the-wire payload</span>
+      </div>
+      <div class="kpi">
+        <b>0 Requests</b>
+        <span>100% inline JS, CSS, procedural 3D &amp; SFX</span>
+      </div>
+      <div class="kpi">
+        <b>60 FPS</b>
+        <span>Mobile portrait 9:16 &amp; desktop WebGL</span>
+      </div>
+    </section>
+
+    <section class="demos">
+      <!-- Demo 1 -->
+      <article class="demo-card">
+        <div class="card-head">
+          <span class="genre-tag">Castle Siege · Power Tower</span>
+          <span class="size-tag">551.4 KB raw · 141.2 KB gzip</span>
+        </div>
+        <h2>BASTION SIEGE 3D</h2>
+        <p>
+          Classic high-CTR number-tower fantasy conquest in crisp stylized 3D. Tap weaker foes to absorb Power, raise royal
+          banners, buy instant Knight Upgrades, grab the ×2 Runic Blade, and clash with the Winged Dreadlord Boss.
+        </p>
+        <ul class="bullets">
+          <li>Instant first-frame play with animated target hand gesture</li>
+          <li>Interactive rapid-tap Underdog QTE Clash &amp; Upgrade loop</li>
+          <li>2 playable waves + high-converting Victory / Defeat End Card</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-primary" href="./bastion-siege-3d.html">▶ Launch BASTION SIEGE 3D</a>
+          <button class="btn-outline" data-preview="./bastion-siege-3d.html" data-title="BASTION SIEGE 3D (9:16 Mobile)">
+            📱 Preview in 9:16 Mobile Frame
+          </button>
+        </div>
+      </article>
+
+      <!-- Demo 2 -->
+      <article class="demo-card">
+        <div class="card-head">
+          <span class="genre-tag">Squad Multiplier · Gate Runner</span>
+          <span class="size-tag">553.6 KB raw · 142.3 KB gzip</span>
+        </div>
+        <h2>LEGION GATE RUSH</h2>
+        <p>
+          Top-charting swipe-to-lead 3D bridge runner. Shoot red math gates to flip them blue, multiply your 3D blue legion
+          through ×2 gates, detonate TNT barrels, call 3D Sky-Falcon Airstrikes, and defeat the Dreadlord Titan.
+        </p>
+        <ul class="bullets">
+          <li>Zero-friction Swipe-to-Lead onboarding right on Frame 1</li>
+          <li>Tight 30-second adrenaline arc: Gates → Chest Perk → Boss Clash</li>
+          <li>1-tap Falcon Airstrike + persistent &amp; End-Card Download CTA</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-primary" href="./legion-gate-rush.html">▶ Launch LEGION GATE RUSH</a>
+          <button class="btn-outline" data-preview="./legion-gate-rush.html" data-title="LEGION GATE RUSH (9:16 Mobile)">
+            📱 Preview in 9:16 Mobile Frame
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Verified Build Metrics</h2>
+    <div class="spec-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Playable Deliverable</th>
+            <th>Raw Single HTML</th>
+            <th>Gzip Size</th>
+            <th>External Requests</th>
+            <th>Direct Launch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BASTION SIEGE 3D</strong></td>
+            <td class="mono">551.4 KB (564,664 B)</td>
+            <td class="mono">141.2 KB (144,606 B)</td>
+            <td>0 (works offline via <span class="mono">file://</span>)</td>
+            <td><a href="./bastion-siege-3d.html">bastion-siege-3d.html →</a></td>
+          </tr>
+          <tr>
+            <td><strong>LEGION GATE RUSH</strong></td>
+            <td class="mono">553.6 KB (566,904 B)</td>
+            <td class="mono">142.3 KB (145,726 B)</td>
+            <td>0 (works offline via <span class="mono">file://</span>)</td>
+            <td><a href="./legion-gate-rush.html">legion-gate-rush.html →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Ad-Network Compliance &amp; Engineering Architecture</h2>
+    <div class="compliance-grid">
+      <div class="spec-card">
+        <h3>Universal Ad SDK Bridge</h3>
+        <p>
+          Pre-wired for <span class="mono">mraid.open()</span>, <span class="mono">FbPlayableAd.onCTAClick()</span>,
+          <span class="mono">ExitApi.exit()</span>, <span class="mono">dapi.openStoreUrl()</span>,
+          <span class="mono">playableSDK.openAppStore()</span>, and Mintegral <span class="mono">gameReady() / gameEnd()</span>.
+        </p>
+      </div>
+      <div class="spec-card">
+        <h3>Strict WebView &amp; Audio Compliance</h3>
+        <p>
+          Classic IIFE bundle inlined into a single HTML file (zero ESM CORS errors), gesture-unlocked procedural WebAudio,
+          and container <span class="mono">viewableChange</span> / <span class="mono">audioVolumeChange</span> auto-pause &amp; mute.
+        </p>
+      </div>
+      <div class="spec-card">
+        <h3>Built for Rapid A/B Iteration</h3>
+        <p>
+          TypeScript modular architecture allows swapping 3D hero models, palette/themes, gate math pacing, difficulty curves,
+          localization, and end-card CTAs in hours—not weeks.
+        </p>
+      </div>
+    </div>
+
+    <section class="contact-box">
+      <div>
+        <h2>Need Custom 3D Playables for Your UA Pipeline?</h2>
+        <p>
+          Available for custom single-HTML playable builds, rapid concept prototypes, and network-specific exports
+          (AppLovin, Unity, IronSource, Mintegral, Meta, Google, TikTok). Send your game brief or store link to kick off a fast trial build.
+        </p>
+      </div>
+      <div class="contact-cta">
+        <a class="mail-btn" href="mailto:wetherstrings@gmail.com?subject=Custom%203D%20Playable%20Ad%20Inquiry">Email for Trial Build</a>
+        <a class="gh-btn" href="https://github.com/Etherstrings" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </section>
+
+    <footer>
+      Single-HTML WebGL Playables · Tested headless on iOS/Android 9:16 &amp; Desktop Chromium · Zero external runtime dependencies
+    </footer>
+  </div>
+
+  <!-- Interactive 9:16 Phone Preview Overlay -->
+  <div id="phone-modal" class="phone-modal" aria-hidden="true">
+    <div class="phone-shell">
+      <div class="phone-bar">
+        <span id="phone-title">9:16 Mobile Preview</span>
+        <div style="display:flex;gap:8px;">
+          <a id="phone-open" href="#" style="padding:5px 10px;border-radius:8px;background:#facc15;color:#0f172a;font-size:12px;font-weight:800;">Fullscreen ↗</a>
+          <button id="phone-close" type="button">✕ Close</button>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <iframe id="phone-iframe" title="Playable Ad Preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('phone-modal');
+      const iframe = document.getElementById('phone-iframe');
+      const titleEl = document.getElementById('phone-title');
+      const openLink = document.getElementById('phone-open');
+      const closeBtn = document.getElementById('phone-close');
+
+      function closePreview() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        iframe.src = 'about:blank';
+      }
+
+      document.querySelectorAll('[data-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-preview');
+          const title = btn.getAttribute('data-title') || '9:16 Mobile Preview';
+          titleEl.textContent = title;
+          openLink.href = url;
+          iframe.src = url;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      closeBtn.addEventListener('click', closePreview);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closePreview();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closePreview();
+      });
+    })();
+  </script>
+</body>
+</html>
