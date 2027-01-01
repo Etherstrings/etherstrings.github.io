@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Playable Ads Portfolio — Single-HTML WebGL Demos | Boyu Wu</title>
-  <meta name="description" content="Production-ready single-HTML 3D playable ads built with Three.js & WebAudio. Under 600KB raw (<150KB gzip), zero external requests, MRAID 2.0 / AppLovin / Unity / IronSource / Mintegral ready." />
+  <meta name="description" content="Self-contained Three.js & WebAudio playable prototypes for browser review. Each game is under 600 KB raw; target ad-network export and validation are scoped separately." />
   <style>
     :root {
       --bg: #080d18;
@@ -484,31 +484,29 @@
     </header>
 
     <section class="hero">
-      <div class="eyebrow">Single-HTML WebGL · MRAID 2.0 / AppLovin / Unity / IronSource / Mintegral</div>
-      <h1>Ultra-Light 3D Playable Ads.<br />Instant Tap-to-Play Under 600 KB.</h1>
+      <div class="eyebrow">Single-HTML WebGL · Browser Demos · Network-Specific Export Available</div>
+      <h1>Ultra-Light 3D Playable Ads.<br />Interactive Demos Under 600 KB Each.</h1>
       <p>
-        Self-contained Three.js + TypeScript playable ad builds designed for high-converting mobile UA campaigns.
-        Every demo boots directly into active 3D gameplay in under 0.5 seconds with zero external assets, procedural WebAudio,
-        responsive 9:16 portrait &amp; desktop layout, and production ad-network CTA hooks.
+        Self-contained Three.js + TypeScript playable prototypes for mobile UA campaigns. Each demo bundles its assets, procedural WebAudio, and gameplay in one HTML file. Try the desktop or simulated 9:16 portrait layout in a WebGL-capable browser. Ad-network packaging, device performance and compliance require validation for the selected placement.
       </p>
     </section>
 
     <section class="kpi-strip">
       <div class="kpi">
-        <b>551–554 KB</b>
-        <span>Raw single-HTML size (under 2 MB cap)</span>
+        <b>551–554 KiB</b>
+        <span>Raw single-HTML file size</span>
       </div>
       <div class="kpi">
-        <b>141–142 KB</b>
-        <span>Gzipped over-the-wire payload</span>
+        <b>141–142 KiB</b>
+        <span>Local gzip-compressed file size</span>
       </div>
       <div class="kpi">
-        <b>0 Requests</b>
-        <span>100% inline JS, CSS, procedural 3D &amp; SFX</span>
+        <b>Inline Assets</b>
+        <span>JS, CSS, procedural 3D &amp; SFX</span>
       </div>
       <div class="kpi">
-        <b>60 FPS</b>
-        <span>Mobile portrait 9:16 &amp; desktop WebGL</span>
+        <b>9:16</b>
+        <span>Portrait preview &amp; desktop WebGL</span>
       </div>
     </section>
 
@@ -517,17 +515,17 @@
       <article class="demo-card">
         <div class="card-head">
           <span class="genre-tag">Castle Siege · Power Tower</span>
-          <span class="size-tag">551.4 KB raw · 141.2 KB gzip</span>
+          <span class="size-tag">551.4 KiB raw · 141.2 KiB gzip</span>
         </div>
         <h2>BASTION SIEGE 3D</h2>
         <p>
-          Classic high-CTR number-tower fantasy conquest in crisp stylized 3D. Tap weaker foes to absorb Power, raise royal
+          Number-tower fantasy conquest in crisp stylized 3D. Tap weaker foes to absorb Power, raise royal
           banners, buy instant Knight Upgrades, grab the ×2 Runic Blade, and clash with the Winged Dreadlord Boss.
         </p>
         <ul class="bullets">
-          <li>Instant first-frame play with animated target hand gesture</li>
+          <li>Animated target hand gesture to guide the first move</li>
           <li>Interactive rapid-tap Underdog QTE Clash &amp; Upgrade loop</li>
-          <li>2 playable waves + high-converting Victory / Defeat End Card</li>
+          <li>2 playable waves + Victory / Defeat End Card</li>
         </ul>
         <div class="card-actions">
           <a class="btn-primary" href="./bastion-siege-3d.html">▶ Launch BASTION SIEGE 3D</a>
@@ -541,16 +539,16 @@
       <article class="demo-card">
         <div class="card-head">
           <span class="genre-tag">Squad Multiplier · Gate Runner</span>
-          <span class="size-tag">553.6 KB raw · 142.3 KB gzip</span>
+          <span class="size-tag">553.6 KiB raw · 142.3 KiB gzip</span>
         </div>
         <h2>LEGION GATE RUSH</h2>
         <p>
-          Top-charting swipe-to-lead 3D bridge runner. Shoot red math gates to flip them blue, multiply your 3D blue legion
+          Swipe-to-lead 3D bridge runner. Shoot red math gates to flip them blue, multiply your 3D blue legion
           through ×2 gates, detonate TNT barrels, call 3D Sky-Falcon Airstrikes, and defeat the Dreadlord Titan.
         </p>
         <ul class="bullets">
-          <li>Zero-friction Swipe-to-Lead onboarding right on Frame 1</li>
-          <li>Tight 30-second adrenaline arc: Gates → Chest Perk → Boss Clash</li>
+          <li>Swipe-to-Lead onboarding</li>
+          <li>Short gameplay arc: Gates → Chest Perk → Boss Clash</li>
           <li>1-tap Falcon Airstrike + persistent &amp; End-Card Download CTA</li>
         </ul>
         <div class="card-actions">
@@ -570,43 +568,43 @@
             <th>Playable Deliverable</th>
             <th>Raw Single HTML</th>
             <th>Gzip Size</th>
-            <th>External Requests</th>
+            <th>External Asset Dependencies</th>
             <th>Direct Launch</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>BASTION SIEGE 3D</strong></td>
-            <td class="mono">551.4 KB (564,664 B)</td>
-            <td class="mono">141.2 KB (144,606 B)</td>
-            <td>0 (works offline via <span class="mono">file://</span>)</td>
+            <td class="mono">551.4 KiB (564,664 B)</td>
+            <td class="mono">141.2 KiB (144,606 B)</td>
+            <td>Bundled inline</td>
             <td><a href="./bastion-siege-3d.html">bastion-siege-3d.html →</a></td>
           </tr>
           <tr>
             <td><strong>LEGION GATE RUSH</strong></td>
-            <td class="mono">553.6 KB (566,904 B)</td>
-            <td class="mono">142.3 KB (145,726 B)</td>
-            <td>0 (works offline via <span class="mono">file://</span>)</td>
+            <td class="mono">553.6 KiB (566,904 B)</td>
+            <td class="mono">142.3 KiB (145,726 B)</td>
+            <td>Bundled inline</td>
             <td><a href="./legion-gate-rush.html">legion-gate-rush.html →</a></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 class="section-title">Ad-Network Compliance &amp; Engineering Architecture</h2>
+    <h2 class="section-title">Ad-Network Integration &amp; Engineering Architecture</h2>
     <div class="compliance-grid">
       <div class="spec-card">
-        <h3>Universal Ad SDK Bridge</h3>
+        <h3>Prototype Ad SDK Bridge</h3>
         <p>
-          Pre-wired for <span class="mono">mraid.open()</span>, <span class="mono">FbPlayableAd.onCTAClick()</span>,
+          Includes example hooks for <span class="mono">mraid.open()</span>, <span class="mono">FbPlayableAd.onCTAClick()</span>,
           <span class="mono">ExitApi.exit()</span>, <span class="mono">dapi.openStoreUrl()</span>,
-          <span class="mono">playableSDK.openAppStore()</span>, and Mintegral <span class="mono">gameReady() / gameEnd()</span>.
+          <span class="mono">playableSDK.openAppStore()</span>, and Mintegral <span class="mono">gameReady() / gameEnd()</span>. These are integration hooks, not platform approval. Final export and validation depend on the selected SDK version and placement.
         </p>
       </div>
       <div class="spec-card">
-        <h3>Strict WebView &amp; Audio Compliance</h3>
+        <h3>WebView &amp; Audio Integration</h3>
         <p>
-          Classic IIFE bundle inlined into a single HTML file (zero ESM CORS errors), gesture-unlocked procedural WebAudio,
+          Classic IIFE bundle inlined into a single HTML file (no external ESM loading required), gesture-unlocked procedural WebAudio,
           and container <span class="mono">viewableChange</span> / <span class="mono">audioVolumeChange</span> auto-pause &amp; mute.
         </p>
       </div>
@@ -614,7 +612,7 @@
         <h3>Built for Rapid A/B Iteration</h3>
         <p>
           TypeScript modular architecture allows swapping 3D hero models, palette/themes, gate math pacing, difficulty curves,
-          localization, and end-card CTAs in hours—not weeks.
+          localization, and end-card CTAs for scoped iteration.
         </p>
       </div>
     </div>
@@ -624,17 +622,17 @@
         <h2>Need Custom 3D Playables for Your UA Pipeline?</h2>
         <p>
           Available for custom single-HTML playable builds, rapid concept prototypes, and network-specific exports
-          (AppLovin, Unity, IronSource, Mintegral, Meta, Google, TikTok). Send your game brief or store link to kick off a fast trial build.
+          (AppLovin, Unity, IronSource, Mintegral, Meta, Google, TikTok). Send your game brief, target network, and device requirements to agree a paid pilot. If WebGL is unavailable or a preview stays blank, email for a screen recording or screenshot from a supported browser.
         </p>
       </div>
       <div class="contact-cta">
-        <a class="mail-btn" href="mailto:wetherstrings@gmail.com?subject=Custom%203D%20Playable%20Ad%20Inquiry">Email for Trial Build</a>
+        <a class="mail-btn" href="mailto:wetherstrings@gmail.com?subject=Custom%203D%20Playable%20Ad%20Inquiry">Email for Paid Pilot</a>
         <a class="gh-btn" href="https://github.com/Etherstrings" target="_blank" rel="noopener">GitHub Profile</a>
       </div>
     </section>
 
     <footer>
-      Single-HTML WebGL Playables · Tested headless on iOS/Android 9:16 &amp; Desktop Chromium · Zero external runtime dependencies
+      Single-HTML WebGL prototypes · Desktop Chrome and simulated 9:16 interaction verified · Real-device and network approval not yet verified
     </footer>
   </div>
 
