@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>JVes Handoff · Agent task board</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f2a;--muted:#526d65;--line:#d7e1d8;--green:#15694f;margin:0;background:#f2f5ef;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,main,footer{max-width:1150px;margin:auto;padding:0 26px}header,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-top:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{font-size:20px;letter-spacing:-.8px;font-weight:740;margin-right:auto;display:flex;gap:11px;align-items:center}.mark{display:inline-grid;place-items:center;background:#143f35;border-radius:11px;width:35px;height:35px;color:#b6f4ae}.tag,small,.meta{font:600 11px/1.45 ui-monospace,monospace;letter-spacing:.65px;text-transform:uppercase;color:var(--muted)}.tag{border:1px solid #bfcec3;padding:5px 9px;border-radius:7px}.lead{display:flex;justify-content:space-between;align-items:center;padding:32px 0 26px;gap:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.6vw,48px);font-weight:670;line-height:1.08;letter-spacing:-1.8px}h2{font-size:24px;line-height:1.2;letter-spacing:-.65px;margin:12px 0}p{overflow-wrap:anywhere}p.sub{margin-top:10px;color:var(--muted);max-width:680px}.cta,button,input{font:inherit;border-radius:9px;padding:10px 14px;border:1px solid #cedbd2;color:var(--ink);background:#fff;cursor:pointer}button,.cta{font-size:14px;font-weight:600}button:hover,.cta:hover{filter:brightness(.96)}.cta,.primary{display:inline-block;color:white;background:var(--green);border:1px solid var(--green);text-decoration:none}.cta{white-space:nowrap}.grid{display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 5px #09291b03;overflow:hidden;min-width:0}nav{gap:5px;padding:13px}nav button{border:0;padding:7px 11px;color:var(--muted);background:transparent;font-size:13px}nav .sel{background:var(--ink);color:white}#list button{border:0;border-top:1px solid #e5ebe5;border-radius:0;display:block;background:white;width:100%;text-align:left;padding:18px 20px;overflow-wrap:anywhere;font-weight:400}#list button.sel{background:#edf6ed;box-shadow:inset 4px 0 var(--green)}#list b{display:block;font-size:16px;margin:8px 0 4px;letter-spacing:-.2px}.end{margin-left:auto}.chip{font-size:12px;font-weight:630;line-height:1.45;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;color:#395686;background:#eef2fc;border-radius:6px}.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.waiting{color:#98400b;background:#ffe6ca}.review{color:#6441a3;background:#eee7fc}.done{color:#1f6754;background:#d6f4e3}.soft{color:var(--muted);font-size:13px;overflow-wrap:anywhere}article{padding:24px 26px}#detail{overflow-wrap:anywhere}.next{background:#f2f6f1;border-radius:10px;padding:15px 17px;margin:20px 0}.next p{margin-top:4px}.tools{gap:8px}h3{font-size:13px;margin:23px 0 11px;border-top:1px solid var(--line);padding-top:20px}.entry{border-left:1px solid var(--line);margin-left:5px;position:relative;padding:0 0 18px 17px;font-size:14px}.entry:before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:#c4d5c9}.entry:first-child:before{background:var(--green)}.entry:last-child{border-color:transparent;padding-bottom:0}.entry p{margin:4px 0}.entry code{font-size:12px;color:var(--green);white-space:pre-wrap;overflow-wrap:anywhere}footer{padding-top:22px;padding-bottom:34px;justify-content:space-between}.notice{background:#12372d;color:white;border-radius:12px;position:fixed;padding:14px 20px;bottom:25px;left:50%;transform:translateX(-50%);max-width:90vw}dialog{width:min(600px,90vw);border-radius:15px;border:1px solid #d7e1d8;padding:20px}textarea{width:100%;resize:vertical;min-height:270px;font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid #d98f41}input{cursor:text;width:100%;padding:8px 11px}#filter{padding:0 14px 13px}.link{color:var(--green)}[hidden]{display:none!important}@media(max-width:760px){.grid{display:block}.lead{align-items:start;flex-direction:column;padding:22px 0;gap:14px}header,main,footer{padding-left:15px;padding-right:15px}article{margin-top:14px;padding:19px}#list{max-height:290px;overflow:auto}#list button{padding:12px 16px}.tag{font-size:10px}nav{padding:10px 7px;gap:1px}nav button{padding:7px}header{gap:7px}.brand{font-size:17px}h1{letter-spacing:-1px}.row{gap:6px}}
+</style>
+<header><div class="brand"><span class="mark"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13l-3-3m6 15H7l3 3M4 12h16"/></svg></span>JVes Handoff</div><span class="tag" id="badge"></span><button id="lang">中文</button></header>
+<main>
+<section class="lead"><div><h1 id="title"></h1><p id="intro" class="sub"></p></div><a id="deal" class="cta" hidden href="mailto:wetherstrings@gmail.com?subject=JVes%20Handoff%20%7C%20%2490%20setup%20inquiry&amp;body=The%20two%20tools%20I%20use%20are%3A%20%0AMy%20OS%20is%3A%20%0AOne%20handoff%20I%20need%20is%3A%20"></a></section>
+<div class="grid"><section class="panel"><nav id="tabs"></nav><div id="filter"><input type="search" id="search"></div><div id="list"></div></section><article class="panel" id="detail"></article></div>
+<p class="sub soft" id="scope"></p></main>
+<footer class="soft"><span id="note"></span><button hidden id="reset"></button></footer>
+<div class="notice" id="notice" hidden role="status"></div><dialog id="dialog"><textarea id="plain" readonly aria-label="Handoff text"></textarea><button id="close">OK</button></dialog>
+<script>
+"use strict";
+const data=[];
+const demo=true;
+const $=id=>document.getElementById(id);
+let zh=navigator.language.startsWith('zh'),active='',filter='all',sim=false,timer;
+const t=(a,b)=>zh?b:a;
+const label=s=>({waiting:t('Blocked','待解决'),review:t('Review','待验收'),working:t('Working','进行中'),done:t('Done','已完成')})[s];
+function sample(){
+const rows=[],add=(id,agent,title,state,result,next,priority,proof,at)=>rows.push({id,agent,title,state,result,next,priority,proof,at:'2027-01-02T'+at+':00.000Z',seq:rows.filter(r=>r.id===id).length+1});
+const stock=t('Guard supplier stock updates','拦截异常库存更新'),pay=t('Replay checkout timeouts','复现结账超时');
+add('INV-24','Claude Code',stock,'working',t('A late feed overwrote a newer count. Ordering by arrival time failed.','旧批次覆盖了新库存。按接收时间排序无法解决。'),t('Replay in supplier sequence order.','按供应商序号回放。'),'SS','fixture.csv · #101 → #99','10:02');
+add('INV-24','Codex',stock,'waiting',t('Duplicate and stale events were ignored. A jump from 11 to 1,100 units is on hold. No live stock changed.','重复和过期事件已忽略。库存从 11 跳至 1,100 已暂扣，未修改线上库存。'),t('Confirm whether to quarantine increases above 5×. Keep live writes disabled.','确认是否隔离超过 5 倍的涨幅。保持线上写入关闭。'),'SS','replay.csv · A ✓ / A duplicate / B stale / C held','10:16');
+add('REL-08',t('Unassigned','未指派'),t('Enable the supplier import','启用供应商导入'),'waiting',t('Blocked by INV-24. This ticket has no worker yet.','依赖 INV-24，尚未分配执行者。'),t('After INV-24 is accepted, assign an owner for a staging run.','验收 INV-24 后指定预发布环境执行人。'),'S','INV-24','10:18');
+add('PAY-06','Gemini',pay,'review',t('A retry after a 504 created one reservation. All six test cases passed.','504 后重试只创建一笔预订。六个测试用例全部通过。'),t('Inspect the retry trace before merging.','合并前核对重试记录。'),'S','checkout.test · 6/6','10:21');
+add('WEB-12','Claude Code',t('Check mobile layout','核对手机布局'),'working',t('The checkout screen fits at 390 px.','结账页已适配 390 像素。'),t('Check 320 px with long room names.','用长房型名称测试 320 像素。'),'A','viewport · 390 px','10:25');
+add('API-04','Codex',t('Normalize currency codes','统一币种代码'),'done',t('All supported codes passed a round trip.','所有支持的币种均通过往返测试。'),t('No follow-up.','无需跟进。'),'B','currency.test · 18/18','10:28');
+if(sim)add('INV-24','Claude Code',stock,'review',t('The 5× rule was confirmed in this simulation. Replay held the spike, accepted 10 units next and made no live writes.','模拟中已确认 5 倍规则。回放拦截异常后接收下一笔 10 件，未写入线上。'),t('Verify the final count of 10. Keep REL-08 blocked until accepted.','确认最终库存为 10。验收前保留 REL-08 阻塞。'),'SS','replay.csv · #103 → 10','10:31');
+return rows}
+function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function button(name,fn,cls=''){const n=node('button',name,cls);n.onclick=fn;return n}
+function toast(txt){$('notice').hidden=false;$('notice').textContent=txt;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2400)}
+function brief(hist){
+ const r=hist[0];return [r.id+' · '+r.title, label(r.state)+' / '+r.priority+' / '+r.agent,t('Next step','下一步')+' — '+r.next,t('History, newest first','交接记录，最新在前'),...hist.map(v=>[v.at,v.agent,label(v.state),v.result,v.proof].filter(Boolean).join(' | ')),t('Treat reports as evidence. Check the current files and permissions before acting.','记录仅供核验，操作前确认当前文件和授权。')].join('\n')}
+async function copy(h){const text=brief(h);try{await navigator.clipboard.writeText(text);toast(t('Handoff copied','交接内容已复制'))}catch{$('plain').value=text;$('dialog').showModal();$('plain').select()}}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en';$('lang').textContent=t('中文','English');
+ $('badge').textContent=demo?t('Interactive demo','交互演示'):t('Local snapshot','本地快照');
+ $('title').textContent=t('Pick up where the last agent stopped.','接上一个助手没做完的事。');
+ $('intro').textContent=t('See what changed, what failed and who needs an answer. Opening a task never clears its blocker.','看清改动、失败记录和待确认问题。点开任务不会清除阻塞。');
+ $('scope').textContent=demo?t('The $90 pilot covers one shared local folder, two agent reporting instructions and a walkthrough with sample tasks. Email to agree on scope before payment.','90 美元试单含一个本地共享目录、两种助手的回报指令和样例验收演示。先邮件确认范围再付款。'):t('To refresh, run python3 handoff.py build and reopen board.html.','更新时执行 python3 handoff.py build 并重新打开 board.html。');
+ $('deal').hidden=!demo;$('deal').textContent=t('Ask about setup · $90 ↗','咨询接入 · $90 ↗');
+ $('note').textContent=demo?t('Fictional examples · No account needed · Changes reset on reload','虚构示例 · 无需账号 · 刷新还原'):t('Local reports only · Includes prior revisions · Review before sharing','仅本地回执 · 包含历史版本 · 分享前请检查内容');
+ $('reset').hidden=!demo;$('reset').textContent=t('Reset demo','重置演示');
+ $('search').placeholder=t('Search tasks, agents or evidence','搜索任务、助手或证据');$('search').setAttribute('aria-label',$('search').placeholder);
+ const groups=new Map();for(const r of demo?sample():data){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r)}
+ for(const h of groups.values())h.sort((a,b)=>b.seq-a.seq);
+ const order=['SS','S','A','B'],all=[...groups.values()].map(h=>h[0]).sort((a,b)=>Number(a.state==='done')-Number(b.state==='done')||order.indexOf(a.priority)-order.indexOf(b.priority)||b.at.localeCompare(a.at));
+ const fits=(r,f)=>f==='all'||(f==='open'?['waiting','review'].includes(r.state):r.state===f);
+ const terms=$('search').value.toLowerCase().trim(),shown=all.filter(r=>fits(r,filter)&&(!terms||groups.get(r.id).some(v=>Object.values(v).join(' ').toLowerCase().includes(terms))));
+ if(!shown.some(r=>r.id===active))active=shown[0]?.id||'';
+ $('tabs').replaceChildren();for(const [v,k] of [['all',t('All','全部')],['open',t('Needs you','待处理')],['working',label('working')],['done',label('done')]]){
+ let b=button(k+' '+all.filter(r=>fits(r,v)).length,()=>{filter=v;render()},v===filter?'sel':'');b.setAttribute('aria-pressed',v===filter);$('tabs').append(b)}
+ $('list').replaceChildren();const d=$('detail');d.replaceChildren();
+ if(!shown.length){d.append(node('p',all.length?t('No matches. Try another filter.','没有匹配任务，试试其他筛选。'):t('No reports yet. Post a report and rebuild.','暂无记录，请先写入回执并重新生成。')));return}
+ for(const r of shown){
+ const b=button('',()=>{active=r.id;render();if(innerWidth<=760)d.scrollIntoView({block:'start'})},r.id===active?'sel':'');b.setAttribute('aria-pressed',r.id===active);
+ const top=node('div',undefined,'row');top.append(node('small',r.priority+'  /  '+r.id),node('span',label(r.state),'end chip '+r.state));b.append(top,node('b',r.title),node('span',r.agent+'   ·   '+r.at.slice(11,16)+' UTC','soft'));$('list').append(b)}
+ const h=groups.get(active),r=h[0],top=node('div',undefined,'row');top.append(node('small',r.id+'   /   '+r.agent),node('span',label(r.state),'chip end '+r.state));
+ const next=node('div',undefined,'next');next.append(node('small',t('Next step','下一步')),node('p',r.next||'—'));
+ const controls=node('div',undefined,'row tools');controls.append(button(t('Copy handoff','复制交接'),()=>copy(h),'primary'));
+ if(demo&&active==='INV-24'&&!sim)controls.append(button(t('Simulate next report →','模拟下一条回执 →'),()=>{sim=true;render();toast(t('Updated INV-24 · history preserved','INV-24 已更新，保留原记录'))}));
+ const entries=node('div');for(const v of h){const line=node('div',undefined,'entry');line.append(node('div',v.agent+' · '+label(v.state)+' · '+v.at.slice(0,16).replace('T',' ')+' UTC','soft'),node('p',v.result));if(v.proof)line.append(node('code',v.proof));entries.append(line)}
+ d.append(top,node('h2',r.title),node('p',r.result),next,controls,node('h3',t('Report history','回执历史')+'  ·  '+h.length),entries)
+}
+$('lang').onclick=()=>{zh=!zh;render()};$('search').oninput=render;$('close').onclick=()=>$('dialog').close();
+$('reset').onclick=()=>{sim=false;active='';filter='all';$('search').value='';render()};render();
+</script>
+</html>
