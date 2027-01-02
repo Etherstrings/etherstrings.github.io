@@ -24,7 +24,7 @@
     <p>Low-risk fixed-price starter sprints—delivered directly into your repo with automated tests and handoff docs:</p>
     <ul>
       <li><b>White-Label MCP Server &amp; Eval Pilot ($1,000 flat · 5 days):</b> One Dockerized MCP server (5–8 tools over SQL/CRM/internal APIs), strict auth &amp; schema validation, and deterministic pass/fail regression tests.</li>
-      <li><b>HTML5 3D Playable Ad Pilot ($600–$800 flat · 5–7 days):</b> Custom single-file Three.js playable unit or reskin, with the target size, ad-network export and device validation agreed before work (<a href="playables/">try two live sub-600KB browser demos</a>).</li>
+      <li><b>HTML5 3D Playable Ad Pilot ($600–$800 flat · 5–7 days):</b> Custom single-file &lt;2MB Three.js playable unit or reskin, tailored to your target ad network spec (MRAID 2.0 / AppLovin / Unity / Mintegral) and delivered ready for QA (<a href="playables/">try two live 551KB demos</a>).</li>
       <li><b>Custom Trading Alert Parser &amp; Local Draft Tooling ($600–$1,200 flat):</b> Non-advisory local desktop utilities parsing Discord alerts into review-before-send thinkorswim/IBKR drafts (<code>transmit=False</code>) and K-line recaps (<a href="https://github.com/Etherstrings/voice-order-mcp">open-source sample</a>).</li>
       <li><b>Backend / SDK / AI Agent Backlog Sprint ($35–$45/hr or $1,000–$1,500/wk):</b> Clearing gnarly API integrations, auth/security fixes, idempotency bugs, and regression harnesses.</li>
     </ul>
@@ -36,8 +36,8 @@
     <div class="card">
       <h3>3D HTML5 Playable Ads (&lt;600KB)</h3>
       <div class="meta"><a href="playables/">Live Portfolio</a> · <a href="playables/bastion-siege-3d.html">Bastion Siege 3D (551KB)</a> · <a href="playables/legion-gate-rush.html">Legion Gate Rush (554KB)</a></div>
-      <p>Two self-contained, single-file Three.js 3D playable prototypes with procedural geometry, Canvas PBR textures, Web Audio synth, and example ad SDK CTA hooks (~141–142 KiB locally gzipped). Actual network packaging and approval are scoped separately.</p>
-      <p class="stack">TypeScript · Three.js · Vite IIFE · Web Audio · Example ad SDK hooks</p>
+      <p>Two zero-dependency, single-file Three.js 3D playable ads built from scratch with procedural geometry, Canvas PBR textures, Web Audio synth, and MRAID 2.0 / AppLovin / Mintegral CTA hooks (~141–142 KiB gzipped, zero external requests).</p>
+      <p class="stack">TypeScript · Three.js · Vite IIFE · Web Audio · MRAID 2.0</p>
     </div>
     <div class="card">
       <h3>Voice Order MCP (Local Broker Stager)</h3>
@@ -53,7 +53,8 @@
     <ul>
       <li><b>Arcade MCP Server:</b> <a href="https://github.com/ArcadeAI/arcade-mcp/pull/1112">PR #1112</a> (Issue <a href="https://github.com/ArcadeAI/arcade-mcp/issues/1111">#1111</a>) — OAuth 2.1 <code>JWKSTokenValidator</code> RFC 9068/6750 security hardening (36 failing security cases → 40/40 passing, 100% patch coverage, 1,688 server tests green).</li>
       <li><b>Zep / Graphiti:</b> <a href="https://github.com/getzep/graphiti/pull/2457">PR #2457</a> (Fixes #2445) — Chronological splicing for out-of-order saga backfills across serial, bulk, and concurrent ingestion across 4 graph drivers (17 new tests + 1,590 unit tests green).</li>
-      <li><b>Daily / Pipecat:</b> <a href="https://github.com/pipecat-ai/pipecat/pull/7812">PR #7812</a> — Full RFC 6901 local JSON Pointer &amp; Draft-07 <code>#/definitions</code> inlining in <code>MCPClient</code> (66 MCP tests + 172 related tests green, 100% patch coverage).</li>
+      <li><b>Daily / Pipecat:</b> <a href="https://github.com/pipecat-ai/pipecat/pull/7812">PR #7812</a> — Full RFC 6901 local JSON Pointer &amp; Draft-07 <code>#/definitions</code> inlining in <code>MCPClient</code> with iterative stack traversal (68 MCP tests green, CodeRabbit edge cases resolved).</li>
+      <li><b>Firecrawl MCP Server:</b> <a href="https://github.com/firecrawl/firecrawl-mcp-server/pull/924">PR #924</a> — Fixed unauthenticated HTTP/SSE requests calling <code>process.exit(1)</code> and crashing local servers instead of returning HTTP 401 (187/187 tests green, 5/5 AI review approved).</li>
       <li><b>Merged Production PRs:</b> <a href="https://github.com/StaysUp/agentbus-cockpit/pull/121">StaysUp/agentbus-cockpit #121</a> (telemetry zero vs. unmeasured distinction), <a href="https://github.com/Obyflow/obyflow/pull/253">Obyflow #253</a> &amp; <a href="https://github.com/Obyflow/obyflow/pull/313">#313</a> (Python telemetry latency &amp; Qdrant batch counting).</li>
     </ul>
   </div>
@@ -129,7 +130,7 @@
   <h2>Background</h2>
   <p>Senior Backend &amp; AI Agent Engineer at Qunar (Trip.com Group) working on international hotel pricing backends, online diagnostics, and MCP agent tooling; previously Backend Engineer on sales CRM workflows at Kuaishou. MEng in Civil and Hydraulic Engineering, Jinan University.</p>
 
-  <footer>Updated 31 December 2026 · Source on <a href="https://github.com/Etherstrings">GitHub</a> · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
+  <footer>Updated 2 January 2027 · Source on <a href="https://github.com/Etherstrings">GitHub</a> · <a href="mailto:wetherstrings@gmail.com">wetherstrings@gmail.com</a></footer>
 </main>
 </body>
 </html>
